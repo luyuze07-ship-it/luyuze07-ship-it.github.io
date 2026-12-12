@@ -1,0 +1,17 @@
+name: 卢禹泽
+nameEn: Lu Yuze
+github: https://github.com/luyuze07-ship-it
+school: 对外经济贸易大学
+schoolEn: UIBE
+major: 数据科学与大数据技术
+majorEn: Data Science and Big Data Technology
+intro: 我喜欢用代码画几何图形，也在探索 AI 如何帮助学习。这里记录我的技术笔记和项目实践。
+introEn: I use code to explore geometry and study how AI can help people learn. This is where I share my notes and projects.
+about:
+  - 我是对外经济贸易大学 2026 级本科生。在北京市汇文中学读书时，我做过一项几何研究。当时我最感兴趣的问题是，如果把题目里的条件都保留下来，图形还能变成什么样？
+  - 进入大学后，我开始学 C++ 和 Java，也对人们怎么使用 AI 产生了兴趣。读到一段看起来很有道理的回答时，我们会在什么情况下点开原文，核对它引用的资料？
+aboutEn:
+  - I started my undergraduate studies at the University of International Business and Economics in Beijing in 2026. In high school at Beijing Huiwen Middle School, I studied how many different shapes can satisfy the same geometric conditions.
+  - Now I’m learning C++ and Java. I’m curious about how people judge an AI answer and when they check its sources.
+interests: [几何, C++, Java, AI 教育应用]
+interestsEn: [Geometry, C++, Java, AI in education]

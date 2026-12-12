@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Generated from content/ by npm run build -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java 扫雷如何递归翻开一片？ · 卢禹泽 · Lu Yuze</title>
+  <meta name="description" content="拿一张九宫格追踪递归调用，找出空白格的展开边界，顺便看看标记已访问的时机为什么重要。">
+  <link rel="icon" href="/assets/cat.svg">
+  <script>try{document.documentElement.classList.toggle("dark",localStorage.getItem("yuze-theme")==="dark")}catch{}</script>
+
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top">
+<header class="header">
+  <div class="wrap bar">
+    <a href="/" class="logo"><img src="/assets/cat.svg" width="38" height="35" alt="">Lu Yuze</a>
+    <nav id="nav" aria-label="主导航"><a href="/" ><span data-en="Home">首页</span></a><a href="/blog/" aria-current="page"><span data-en="Blog">博客</span></a><a href="/projects/" ><span data-en="Projects">项目</span></a><a href="/about/" ><span data-en="About">关于我</span></a></nav>
+    <div class="tools">
+      <button class="find" id="find" aria-label="搜索" title="搜索"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><kbd>⌘ K</kbd></button>
+      <button class="plain" id="language" aria-label="Switch to English">EN</button>
+      <button class="plain" id="theme" aria-label="切换深色模式"><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+      <button class="plain" id="menu" aria-label="展开导航" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+  </div>
+</header>
+<main><div class="wrap page reader">
+    <article>
+      <a class="more back" href="/blog/"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg> <span data-en="All posts">全部文章</span></a>
+      <h1>Java 扫雷如何递归翻开一片？</h1>
+      <div class="meta"><span class="topic">Java</span>
+  <time datetime="2026-12-12"><svg class="icon calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>2026.12.12</time>
+  <span data-en="3 min read">3 分钟阅读</span></div>
+
+      <div class="prose" lang="zh-CN"><p>写扫雷时，左键点开一个格子，界面上可能只多了一个数字，也可能一下子露出半张棋盘。把这两种情况放在同一个函数里，关键在于分清两个动作。第一个动作是翻开当前格，第二个动作是继续访问邻居。</p>
+<h2 id="part-1">在纸上走一遍</h2>
+<p>用一张只有一颗雷的棋盘试试。星号代表雷，数字是周围八个方向的雷数。游戏里显示为空白的格子，这里记作 0。</p>
+<pre><code class="language-text">       第 0 列   第 1 列   第 2 列
+第 0 行    0         1         *
+第 1 行    0         1         1
+第 2 行    0         0         0
+</code></pre>
+<p>从左下角的 (2, 0) 开始。它周围没有雷，可以放心地翻开相邻格。(1, 0) 也是 0，能继续向外走。(1, 1) 是 1，翻开它就停下。如果沿着这个 1 继续扩展，下一步就可能碰到右上角的雷。</p>
+<p>最后翻开的区域包括相连的空白格，以及紧挨着它们的一圈数字。单独点击一个数字时，只会翻开那一个格子。</p>
+<h2 id="part-2">先标记，再递归</h2>
+<p>下面这段方法负责展开安全区域。约定 count 是矩形整数数组，雷记为 -1。opened 和 flagged 是同样大小的布尔数组。直接点中雷的情况由外层的鼠标事件处理。</p>
+<pre><code class="language-java"><span class="hljs-type">void</span> <span class="hljs-title function_">reveal</span><span class="hljs-params">(<span class="hljs-type">int</span> row, <span class="hljs-type">int</span> col)</span> {
+    <span class="hljs-keyword">if</span> (row &lt; <span class="hljs-number">0</span> || row &gt;= count.length ||
+        col &lt; <span class="hljs-number">0</span> || col &gt;= count[row].length) <span class="hljs-keyword">return</span>;
+    <span class="hljs-keyword">if</span> (opened[row][col] || flagged[row][col]) <span class="hljs-keyword">return</span>;
+    <span class="hljs-keyword">if</span> (count[row][col] == -<span class="hljs-number">1</span>) <span class="hljs-keyword">return</span>;
+
+    opened[row][col] = <span class="hljs-literal">true</span>;
+    <span class="hljs-keyword">if</span> (count[row][col] &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span>;
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">dr</span> <span class="hljs-operator">=</span> -<span class="hljs-number">1</span>; dr &lt;= <span class="hljs-number">1</span>; dr++) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">dc</span> <span class="hljs-operator">=</span> -<span class="hljs-number">1</span>; dc &lt;= <span class="hljs-number">1</span>; dc++) {
+            <span class="hljs-keyword">if</span> (dr == <span class="hljs-number">0</span> &amp;&amp; dc == <span class="hljs-number">0</span>) <span class="hljs-keyword">continue</span>;
+            reveal(row + dr, col + dc);
+        }
+    }
+}
+</code></pre>
+<p>如果把标记已翻开的那一行挪到两个循环之后，两个相邻的空白格就能互相调用。第一个还在等第二个返回，第二个又把第一个当成了新格子。棋盘再小，也可能耗尽调用栈。</p>
+<h2 id="part-3">用三个点击检查边界</h2>
+<p>每次测试前先重置棋盘，按照上面的坐标核对结果。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th style="text-align:right">应该翻开的格数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点中间的 1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>点左下角的 0</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>给中间的 1 插旗，再点左下角</td>
+<td style="text-align:right">7</td>
+</tr>
+</tbody>
+</table>
+<p>每个空白格最多向外扩展一次，每次只检查八个邻居。如果棋盘大到能形成一条很长的空白通道，即使没有重复访问，递归也可能太深。这时可以用 Java 的 ArrayDeque 保存待处理的格子，在入队时就做好标记。</p>
+</div>
+
+
+      <a class="next-item" href="/blog/ai-feedback/"><small><span data-en="Next post">下一篇</span></small>
+        <strong>AI 说这一步错了，先核对什么？ <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></strong></a>
+    </article>
+    <aside><div class="index">
+      <h2><span data-en="On this page">本页目录</span></h2><a href="#part-1">在纸上走一遍</a><a href="#part-2">先标记，再递归</a><a href="#part-3">用三个点击检查边界</a>
+
+      <div class="tags"><a href="/blog/?tag=Java">Java</a><a href="/blog/?tag=%E9%80%92%E5%BD%92">递归</a><a href="/blog/?tag=%E7%AE%97%E6%B3%95">算法</a></div>
+    </div></aside>
+  </div></main>
+<footer class="wrap"><small>© 2026 Lu Yuze</small><a class="more" href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></footer>
+<dialog id="search" aria-label="站内搜索">
+  <div class="query"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><input id="query" type="search" placeholder="搜索文章、项目和标签…" aria-label="搜索内容" autocomplete="off" autofocus>
+    <button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="photo" aria-label="查看大图"><button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></dialog>
+</body>
+</html>

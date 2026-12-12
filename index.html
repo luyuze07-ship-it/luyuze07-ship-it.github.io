@@ -1,477 +1,100 @@
 <!doctype html>
+<!-- Generated from content/ by npm run build -->
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="卢禹泽的个人主页。数学研究、人工智能和编程项目。">
-<title>卢禹泽 · Lu Yuze</title>
-<style>
-/* 配色和排版 */
-:root {
-  --paper:#faf9f5; --ink:#1b1c19; --text:#545550; --rule:#d7d7cf;
-  --accent:#fc592d; --dot:#c3c4bc; --card:#fffefa;
-  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
-  color-scheme:light; scroll-behavior:smooth;
-}
-:root.dark {
-  --paper:#191a19; --ink:#f6f5ee; --text:#c0c0b8; --rule:#41423f;
-  --accent:#ff794e; --dot:#61615c; --card:#252624; color-scheme:dark;
-}
-* {box-sizing:border-box}
-body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
-h1,h2,h3,p,figure {margin:0}
-a,button {color:inherit;text-decoration:none;cursor:pointer}
-button {border:0;background:none;font:inherit;padding:0}
-a:focus-visible,button:focus-visible,canvas:focus-visible {outline:3px solid var(--accent);outline-offset:5px}
-::selection {background:#ffbda3;color:#171714}
-.wrap {width:min(86%,1140px);margin:auto}
-.flex,nav,.logo,.tools,.actions,.round,figcaption,.headline,.next,.tags {display:flex;align-items:center}
-.between {justify-content:space-between}
-.icon {width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-header .wrap {height:88px;border-bottom:1px solid var(--rule)}
-.logo {font-size:24px;font-weight:750;letter-spacing:-1px;gap:10px}
-.star {width:33px;height:33px;color:var(--accent);transition:transform .4s}
-.logo:hover .star {transform:rotate(60deg)}
-nav {gap:38px;font-weight:550;font-size:15px}
-nav a {position:relative;padding:8px 0}
-nav a:after {content:"";position:absolute;inset:auto 0 1px;height:3px;background:var(--accent);transform:scaleX(0);transition:transform .2s}
-nav a:hover:after,nav a.active:after {transform:scaleX(1)}
-.tools {gap:20px;margin-left:36px}
-.tools:before {content:"";height:20px;border-left:1px solid var(--rule)}
-.round {width:36px;height:36px;justify-content:center;border-radius:50%;transition:background .2s}
-.round:hover {background:var(--rule)}
-#language {font:bold 14px Arial}
-.sun,.dark .moon {display:none}
-.dark .sun {display:block}
-.hero {display:grid;grid-template-columns:47% 53%;align-items:center;padding:40px 0 49px;min-height:clamp(540px,44vw,620px)}
-.greeting {display:flex;align-items:center;gap:13px;font-size:24px;font-weight:550;letter-spacing:1px}
-.greeting:before {content:"";width:36px;height:3px;background:var(--accent)}
-h1 {font-size:clamp(72px,7.6vw,106px);line-height:1.25;letter-spacing:-.065em;margin:9px 0 26px -.045em;white-space:nowrap;font-weight:800}
-h1:after {content:"";display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--accent);margin-left:.13em}
-.school {font-size:clamp(16px,1.35vw,19px);font-weight:600;letter-spacing:.01em}
-.bio {color:var(--text);max-width:26em;font-size:17px;line-height:1.9;margin:10px 0 32px;text-wrap:pretty}
-.actions {gap:32px;font-size:15px;font-weight:600}
-.actions a,.next {display:inline-flex;gap:13px;align-items:center}
-.primary {background:var(--ink);color:var(--paper);border-radius:32px;padding:14px 25px;transition:transform .2s}
-.primary:hover {transform:translateY(-3px)}
-.actions .icon {width:18px;height:18px}
-.secondary:hover,.next:hover {color:var(--accent)}
-/* 交互图形 */
-figure {position:relative;min-width:0}
-.stage {position:relative;isolation:isolate}
-.stage:before {content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(var(--dot) .85px,transparent 1px) center/18px 18px;mask-image:radial-gradient(ellipse,#000 40%,transparent 74%)}
-canvas {display:block;width:100%;aspect-ratio:560 / 420;cursor:grab;touch-action:pan-y}
-canvas:active {cursor:grabbing}
-figcaption {justify-content:center;gap:20px;margin-top:5px}
-figcaption .round,.close {border:1px solid var(--rule);width:32px;height:32px}
-figcaption .icon {width:16px;height:16px}
-#caption {font:13px var(--mono);color:var(--text);letter-spacing:.03em;min-width:140px;text-align:center}
-#caption span {font:14px Arial,"PingFang SC",sans-serif;color:var(--ink);margin-left:10px}
-/* 项目 */
-.section {border-top:1px solid var(--rule);padding:46px 0 76px;scroll-margin-top:12px}
-.headline {gap:18px;margin-bottom:30px;align-items:baseline}
-h2 {font-size:32px;letter-spacing:-1px;line-height:1.35}
-small {font:12px var(--mono);letter-spacing:.12em;color:var(--text)}
-.grid {display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.project {display:block;width:100%;text-align:left}
-.art {display:block;overflow:hidden;border-radius:16px;background:var(--tint);margin-bottom:20px}
-.art svg {display:block;width:100%;height:auto;transition:transform .45s}
-.project:hover .art svg {transform:scale(1.055)}
-.project:hover .icon {color:var(--accent);transform:translate(2px,-2px)}
-.project .icon {flex-shrink:0;transition:.2s}
-.project strong {font-size:21px;letter-spacing:-.5px}
-.desc {display:block;font-size:15px;color:var(--text);margin-top:6px}
-.about {display:grid;grid-template-columns:1fr 2fr;gap:36px;padding-top:60px}
-.about p {color:var(--text);font-size:17px;line-height:2;margin-bottom:16px}
-.tags {gap:10px;flex-wrap:wrap;margin-top:24px}
-.tags span {border:1px solid var(--rule);border-radius:30px;padding:6px 15px;font-size:14px}
-footer {border-top:1px solid var(--rule);padding:28px 0 36px;font-size:14px}
-dialog {border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:22px;padding:35px;width:min(510px,91vw);max-height:85dvh}
-dialog::backdrop {background:#14130f77;backdrop-filter:blur(5px)}
-body:has(dialog[open]) {overflow:hidden}
-dialog .art {margin-top:18px}
-dialog .art svg {max-height:210px}
-dialog h2 {font-size:25px;margin:18px 0 12px}
-dialog p {color:var(--text);line-height:1.9}
-dialog .next {margin-top:24px;font-weight:600}
-:lang(en) h1 {font-size:clamp(65px,7vw,96px)}
-:lang(en) .bio {max-width:95%}
-:lang(en) .greeting {letter-spacing:0}
-@media(max-width:960px){
-  .wrap {width:90%}
-  .hero {grid-template-columns:48% 52%;min-height:475px}
-  .bio {font-size:16px}
-  .grid {gap:16px}
-  .project strong {font-size:18px}
-  .actions {gap:20px}
-  .school span {display:block}
-  .school i {display:none}
-  .about {display:block}
-}
-@media(max-width:740px){
-  .wrap {width:88%}
-  header .wrap {height:70px}
-  .logo {font-size:20px;gap:6px}
-  .star {width:26px;height:26px}
-  nav {gap:18px;font-size:14px}
-  nav a:first-child,.tools:before {display:none}
-  .tools {gap:2px;margin-left:12px}
-  .hero {display:block;padding:47px 0 36px}
-  .greeting {font-size:20px;gap:10px}
-  .greeting:before {width:28px}
-  h1,:lang(en) h1 {font-size:clamp(60px,16.7vw,84px);margin:7px 0 16px}
-  .school span {display:inline}
-  .school i {display:inline}
-  .school {font-size:clamp(14px,3.9vw,17px)}
-  .bio {font-size:16px;line-height:1.8;margin:9px 0 23px}
-  .primary {padding:12px 21px}
-  .actions {gap:26px;font-size:14px}
-  figure {margin:24px auto 0;max-width:450px}
-  figcaption {gap:12px;margin-top:0}
-  .section {padding:32px 0 42px}
-  h2 {font-size:26px}
-  .headline {margin-bottom:22px;gap:13px}
-  .grid {grid-template-columns:1fr;gap:35px}
-  .project strong {font-size:20px}
-  .art {margin-bottom:14px}
-  .about p {font-size:16px}
-  dialog {padding:22px}
-  :lang(en) .actions {gap:18px}
-}
-@media(max-width:390px){
-  .wrap {width:90%}
-  nav {gap:12px}
-  .tools {margin-left:6px}
-  .tools .round {width:30px}
-  .logo {font-size:18px}
-  .project strong {font-size:18px}
-  :lang(en) nav {font-size:12px}
-  :lang(en) .primary {padding:12px 15px}
-  :lang(en) .actions a {gap:7px}
-}
-@media(max-width:350px){
-  .school span {display:block}
-  .school i {display:none}
-  nav {gap:8px;font-size:13px}
-  .logo {font-size:16px;white-space:nowrap}
-  .logo .star {width:21px}
-}
-@media(prefers-reduced-motion:reduce){
-  :root {scroll-behavior:auto}
-  * {transition:none!important}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>卢禹泽 · Lu Yuze</title>
+  <meta name="description" content="我喜欢用代码画几何图形，也在探索 AI 如何帮助学习。这里记录我的技术笔记和项目实践。">
+  <link rel="icon" href="/assets/cat.svg">
+  <script>try{document.documentElement.classList.toggle("dark",localStorage.getItem("yuze-theme")==="dark")}catch{}</script>
+
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
 </head>
-<body id="home">
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-  <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-  <symbol id="spark" viewBox="-20 -20 40 40"><path stroke="currentColor" stroke-width="5.5" d="M0-20V20M-20 0H20M-14-14 14 14M-14 14 14-14"/></symbol>
-</svg>
-<header>
-  <div class="wrap flex between">
-    <a class="logo" href="#home"><svg class="star" aria-hidden="true"><use href="#spark"/></svg>Lu Yuze</a>
-    <div class="flex">
-      <nav>
-        <a href="#home" class="active" data-en="Home">首页</a>
-        <a href="#work" data-en="Projects">项目</a>
-        <a href="#about" data-en="About">关于我</a>
-      </nav>
-      <div class="tools">
-        <button class="round" id="language" aria-label="Switch to English">EN</button>
-        <button class="round" id="theme" aria-label="切换深色模式">
-          <svg class="icon moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
-          <svg class="icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
-        </button>
-      </div>
+<body id="top">
+<header class="header">
+  <div class="wrap bar">
+    <a href="/" class="logo"><img src="/assets/cat.svg" width="38" height="35" alt="">Lu Yuze</a>
+    <nav id="nav" aria-label="主导航"><a href="/" aria-current="page"><span data-en="Home">首页</span></a><a href="/blog/" ><span data-en="Blog">博客</span></a><a href="/projects/" ><span data-en="Projects">项目</span></a><a href="/about/" ><span data-en="About">关于我</span></a></nav>
+    <div class="tools">
+      <button class="find" id="find" aria-label="搜索" title="搜索"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><kbd>⌘ K</kbd></button>
+      <button class="plain" id="language" aria-label="Switch to English">EN</button>
+      <button class="plain" id="theme" aria-label="切换深色模式"><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+      <button class="plain" id="menu" aria-label="展开导航" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
     </div>
   </div>
 </header>
-<main class="wrap">
-  <!-- 在这里修改个人介绍。data-en 存放对应的英文内容。 -->
-  <section class="hero">
-    <div>
-      <p class="greeting" data-en="Hello, I’m">你好，我是</p>
-      <h1 data-en="Lu Yuze">卢禹泽</h1>
-      <p class="school"><span data-en="UIBE">对外经济贸易大学</span><i style="font-style:normal"> · </i><span data-en="Data Science and Big Data Technology">数据科学与大数据技术</span></p>
-      <p class="bio" data-en="I like turning geometry into interactive graphics. Lately, I’ve been exploring how AI can help students learn from their mistakes.">我喜欢用代码把几何问题画出来。最近也在研究，怎么让 AI 帮同学看懂一道题错在哪里。</p>
-      <div class="actions">
-        <a class="primary" href="#work"><span data-en="View projects">查看项目</span><svg class="icon" style="transform:rotate(90deg)"><use href="#arrow"/></svg></a>
-        <a class="secondary" href="#about"><span data-en="About me">关于我</span><svg class="icon"><use href="#arrow"/></svg></a>
+<main><section class="splash">
+    <div class="wrap hero">
+      <div class="intro">
+        <div class="hello"><span>&gt;_</span> HELLO, WORLD!</div>
+        <h1><span data-en="Hi, I’m ">你好，我是</span><strong><span data-en="Lu Yuze">卢禹泽</span><svg viewBox="0 0 205 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8Q85 -1 196 5L204 13Q103 9 0 19Z" fill="currentColor"/></svg></strong></h1>
+        <p class="school"><svg class="icon cap" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 9 11-5 11 5-11 5L1 9Zm4 2v5c4 4 10 4 14 0v-5m3-1v6"/></svg><span><span data-en="UIBE">对外经济贸易大学</span> <b>·</b> <span data-en="Data Science and Big Data Technology">数据科学与大数据技术</span></span></p>
+        <p class="bio"><span data-en="I use code to explore geometry and study how AI can help people learn. This is where I share my notes and projects.">我喜欢用代码画几何图形，也在探索 AI 如何帮助学习。这里记录我的技术笔记和项目实践。</span></p>
+        <div class="actions"><a class="btn primary" href="/blog/"><span data-en="Read blog">阅读博客</span><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a class="btn" href="https://github.com/luyuze07-ship-it" target="_blank" rel="noopener noreferrer"><svg class="icon github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.57.11.78-.25.78-.55v-2.23c-3.2.69-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.71.08-.71 1.15.08 1.76 1.19 1.76 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.05.75.81 1.2 1.84 1.2 3.09 0 4.42-2.69 5.4-5.26 5.68.42.36.78 1.06.78 2.14v3.26c0 .3.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub <svg class="icon external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a></div>
+      </div>
+      <div class="desk"><img src="/assets/img/desk.webp" width="1296" height="864" fetchpriority="high" alt="像素插画，书桌上有电脑、书和一只黑猫"></div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="shelf"><div class="heading"><h2><svg class="pixel" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1c1d2b" d="M4 1h15v2h2v17h-2v2H4v-2H2V3h2z"/><path fill="#ffc734" d="M4 3h15v13H4z"/><path fill="#fa8f34" d="M4 3h3v13H4z"/><path fill="#fffbea" d="M4 18h15v2H4zM9 6h8v4H9z"/><path fill="#1c1d2b" d="M10 7h6v1h-6zm3 10h3v6l-1.5-1-1.5 1z"/></svg><span data-en="Latest posts">最新文章</span></h2>
+  <a class="more" href="/blog/"><span data-en="All posts">全部文章</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div><div class="cards "><a class="post card" href="/blog/trefoil/" data-tags="[&quot;数学可视化&quot;,&quot;Canvas&quot;,&quot;JavaScript&quot;]">
+    <div class="thumb"><img src="/assets/img/trefoil.webp" alt=""></div>
+    <div class="card-copy"><div class="meta"><span class="topic">数学可视化</span>
+  <time datetime="2026-12-12"><svg class="icon calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>2026.12.12</time>
+  </div>
+      <h3>三叶结交叉处，哪段线在上面？</h3><p>从一个有两个高度的交点出发，看看参数方程里的第三个坐标，怎样决定画布上的遮挡关系。</p>
+    </div>
+  </a><a class="post card" href="/blog/flood-fill/" data-tags="[&quot;Java&quot;,&quot;递归&quot;,&quot;算法&quot;]">
+    <div class="thumb"><img src="/assets/img/flood-fill.webp" alt=""></div>
+    <div class="card-copy"><div class="meta"><span class="topic">Java</span>
+  <time datetime="2026-12-12"><svg class="icon calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>2026.12.12</time>
+  </div>
+      <h3>Java 扫雷如何递归翻开一片？</h3><p>拿一张九宫格追踪递归调用，找出空白格的展开边界，顺便看看标记已访问的时机为什么重要。</p>
+    </div>
+  </a><a class="post card" href="/blog/ai-feedback/" data-tags="[&quot;人工智能&quot;,&quot;教育&quot;,&quot;OCR&quot;]">
+    <div class="thumb"><img src="/assets/img/ai-feedback.webp" alt=""></div>
+    <div class="card-copy"><div class="meta"><span class="topic">人工智能</span>
+  <time datetime="2026-12-12"><svg class="icon calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>2026.12.12</time>
+  </div>
+      <h3>AI 说这一步错了，先核对什么？</h3><p>一道含括号的一元一次方程，能帮我们分清手写识别出错、推理出错和反馈不够具体这三种情况。</p>
+    </div>
+  </a></div></section>
+    <section class="shelf"><div class="heading"><h2><svg class="pixel" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1c1d2b" d="M1 4h2V2h7v2h11v2h2v14h-2v2H3v-2H1z"/><path fill="#ed8f22" d="M3 4h6v2h12v3H3z"/><path fill="#fff" d="M5 7h14v3H5z"/><path fill="#ffd040" d="M3 10h18v10H3z"/><path fill="#fff1a0" d="M3 10h18v2H3z"/></svg><span data-en="Selected projects">精选项目</span></h2>
+  <a class="more" href="/projects/"><span data-en="All projects">全部项目</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div><div class="cards projects"><article class="project card" data-tags="[&quot;JavaScript&quot;,&quot;Canvas&quot;]">
+    <a href="/projects/homepage/" class="preview" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/assets/img/home.webp" alt=""></a>
+    <div class="card-copy">
+      <h3><a href="/projects/homepage/"><span data-en="My pixel desk">我的像素书桌</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></h3>
+      <p><span data-en="A Markdown blog and a hands-on geometry notebook.">用 Markdown 写笔记，用 Canvas 画三叶结</span></p>
+      <div class="links"><div class="tags"><span>JavaScript</span><span>Canvas</span></div>
+      <a href="https://github.com/luyuze07-ship-it/luyuze07-ship-it.github.io" target="_blank" rel="noopener noreferrer"><svg class="icon github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.57.11.78-.25.78-.55v-2.23c-3.2.69-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.71.08-.71 1.15.08 1.76 1.19 1.76 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.05.75.81 1.2 1.84 1.2 3.09 0 4.42-2.69 5.4-5.26 5.68.42.36.78 1.06.78 2.14v3.26c0 .3.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg> <span data-en="Repo">仓库</span> <svg class="icon external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a></div>
+    </div>
+  </article><article class="project card" data-tags="[&quot;OCR&quot;,&quot;AI&quot;,&quot;教育&quot;]">
+    <a href="/projects/grader/" class="preview" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/assets/img/grader.svg" alt=""></a>
+    <div class="card-copy">
+      <h3><a href="/projects/grader/"><span data-en="AI homework grader">AI 智能作业批改器</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></h3>
+      <p><span data-en="Handwriting recognition and feedback">手写识别、教师批改与学生自查</span></p>
+      <div class="links"><div class="tags"><span>OCR</span><span>AI</span><span>教育</span></div>
       </div>
     </div>
-    <figure>
-      <div class="stage"><canvas width="1120" height="840" tabindex="0" id="knot" aria-label="拖动或用方向键旋转图形">三维数学曲线</canvas></div>
-      <figcaption>
-        <button class="round" id="prev" aria-label="上一个图形"><svg class="icon" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
-        <div id="caption" aria-live="polite"></div>
-        <button class="round" id="next" aria-label="下一个图形"><svg class="icon"><use href="#arrow"/></svg></button>
-      </figcaption>
-    </figure>
-  </section>
-
-  <!-- 项目封面为内嵌 SVG，详情文字在下方 projects 数组中。 -->
-  <section id="work" class="section">
-    <div class="headline"><h2 data-en="Selected projects">精选项目</h2><small data-en="03">SELECTED WORK</small></div>
-    <div class="grid">
-      <button class="project" style="--tint:#f9dfce" aria-haspopup="dialog">
-        <span class="art">
-          <svg viewBox="0 0 360 210" aria-hidden="true" fill="none" stroke="#24241f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
-            <g transform="rotate(-11 174 105)">
-              <rect x="113" y="38" width="116" height="145" rx="7" fill="#282822"/>
-              <rect x="107" y="32" width="116" height="145" rx="7" fill="#fffaf0"/>
-              <path d="M124 52h47m-47 10h78" stroke-width="3"/>
-              <path d="M127 87q4-10 10 0t10 0m-18 6 14-13m7-5 3-2q6-1 0 6h5m7 7h11m-6-6v11m13-10 6 10 6-10q-4 15-10 16M125 111h67m-67 11h48m-48 11h59m-59 11h29" stroke-width="2"/>
-              <path d="M121 153q14-4 39 0" stroke="#fc592d" stroke-width="3"/>
-            </g>
-            <circle cx="229" cy="132" r="36" fill="#22221f"/>
-            <circle cx="226" cy="128" r="36" fill="#ff6132"/>
-            <path d="m208 128 12 12 24-26" stroke="#fffaf0" stroke-width="7"/>
-            <path d="m239 68 11-16m-2 24 20-7M83 115H67m19-10-13-7"/>
-            <path d="M267 149q1 12 12 13-11 1-12 13-1-12-12-13 11-1 12-13Z" fill="#fffaf0"/>
-          </svg>
-        </span>
-        <span class="flex between"><strong data-en="AI homework grader">AI 智能作业批改器</strong><svg class="icon"><use href="#up-right"/></svg></span>
-        <span class="desc" data-en="Handwriting recognition and feedback">手写识别、教师批改与学生自查</span>
-      </button>
-      <button class="project" style="--tint:#e1e4f6" aria-haspopup="dialog">
-        <span class="art">
-          <svg viewBox="0 0 360 210" fill="none" stroke="#24241f" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-            <g stroke-dasharray="5 5" stroke-width="1.4">
-              <circle cx="179" cy="105" r="81"/>
-              <ellipse cx="178" cy="112" rx="130" ry="37" transform="rotate(-18 178 112)"/>
-              <path d="M66 155h231M179 14v180"/>
-            </g>
-            <path d="m105 139 110-107 44 123Z" fill="#fffaf0"/>
-            <path d="m105 139 74-34 80 50Zm74-34 36-73-110 107Z" fill="#b2bafa"/>
-            <path d="m149 119 5 10 10-5m-43 1q14 3 14 17M80 66h16m-8-8v16m181 31h14m-7-7v14"/>
-            <circle cx="105" cy="139" r="7" fill="#ff6739"/>
-            <circle cx="215" cy="32" r="7" fill="#ff6739"/>
-            <circle cx="259" cy="155" r="7" fill="#ff6739"/>
-            <circle cx="179" cy="105" r="5" fill="#1f201e"/>
-            <g font-size="19" fill="#24241f" stroke="none" font-family="Georgia,serif" font-style="italic">
-              <text x="82" y="138">A</text><text x="227" y="32">B</text><text x="268" y="175">C</text><text x="155" y="104">P</text>
-            </g>
-          </svg>
-        </span>
-        <span class="flex between"><strong data-en="Configuration spaces">一些简单几何题的构型空间</strong><svg class="icon"><use href="#up-right"/></svg></span>
-        <span class="desc" data-en="An independent study in geometry">从一道几何题出发，研究所有可能的构型</span>
-      </button>
-      <button class="project" style="--tint:#dce9dc" aria-haspopup="dialog">
-        <span class="art">
-          <svg viewBox="0 0 360 210" fill="none" stroke="#22241f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-            <path d="m77 117 103-51 103 51v14l-103 51-103-51Z" fill="#242621"/>
-            <path d="m77 111 103-51 103 51v14l-103 51-103-51Z" fill="#8ac6a0"/>
-            <path d="m77 111 103-51 103 51-103 51Z" fill="#fffaf0"/>
-            <path d="m111 94 103 51v14m-69-82 104 51v14m0-48-104 51v14m69-82-103 51v14m69 20v14"/>
-            <path d="m145 97 35-17 35 17v14l-35 17-35-17Z" fill="#8ac6a0"/>
-            <path d="m145 97 35-17 35 17-35 17Z" fill="#b4dfbc"/>
-            <path d="M180 114v14M180 95V31" stroke-width="4"/>
-            <path d="M181 33q26-18 50 0v32q-24-18-50 0Z" fill="#ff6031"/>
-            <path d="m151 35 9 13m-25 3 17 6m95 6h16m-8-8v16"/>
-            <path d="m102 111 7-4 9 5m-5 3 10-5M175 144q0-5 6-6t1 9l10-5" stroke-width="3" transform="translate(-5 -1)"/>
-          </svg>
-        </span>
-        <span class="flex between"><strong data-en="Minesweeper in Java">Java 扫雷</strong><svg class="icon"><use href="#up-right"/></svg></span>
-        <span class="desc" data-en="Recursion and mouse events in Swing">用递归和鼠标事件实现翻格与标记</span>
-      </button>
+  </article><article class="project card" data-tags="[&quot;几何&quot;,&quot;数学研究&quot;]">
+    <a href="/projects/geometry/" class="preview" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/assets/img/geometry.svg" alt=""></a>
+    <div class="card-copy">
+      <h3><a href="/projects/geometry/"><span data-en="Configuration spaces">一些简单几何题的构型空间</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></h3>
+      <p><span data-en="An independent study in geometry">从一道几何题出发，研究所有可能的构型</span></p>
+      <div class="links"><div class="tags"><span>几何</span><span>数学研究</span></div>
+      </div>
     </div>
-  </section>
-  <section id="about" class="section about">
-    <div class="headline"><h2 data-en="About me">关于我</h2><small data-en="UIBE / 2026">ABOUT ME</small></div>
-    <div>
-      <p data-en="I started my undergraduate studies at the University of International Business and Economics in Beijing in 2026. In high school, I studied geometry at Beijing Huiwen Middle School. One question I kept returning to was how many other shapes might satisfy the very same conditions.">我是对外经济贸易大学 2026 级本科生。在北京市汇文中学读书时，我做过一项几何研究。当时我最感兴趣的问题是，如果把题目里的条件都保留下来，图形还能变成什么样？</p>
-      <p data-en="I’m now learning C++ and Java. My current research interest is how people decide whether to trust an AI answer and when to check its sources.">进入大学后，我开始学 C++ 和 Java，也对人们怎么使用 AI 产生了兴趣。读到一段看起来很有道理的回答时，我们会在什么情况下点开原文，核对它引用的资料？</p>
-      <div class="tags"><span data-en="Geometry">几何</span><span>C++</span><span>Java</span><span data-en="AI in education">AI 教育应用</span></div>
-    </div>
-  </section>
-  <footer class="flex between"><small>© 2026 LU YUZE</small><a class="next" href="#home"><span data-en="Back to top">回到顶部</span><svg class="icon" style="transform:rotate(-90deg)"><use href="#arrow"/></svg></a></footer>
-</main>
-<dialog id="detail" aria-labelledby="detailTitle">
-  <div class="flex between"><small id="index"></small><button class="round close" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button></div>
-  <div id="cover"></div><h2 id="detailTitle"></h2><p id="detailText"></p>
-  <button id="another" class="next"><span data-en="Next project">下一个项目</span><svg class="icon"><use href="#arrow"/></svg></button>
+  </article></div></section>
+  </div></main>
+<footer class="wrap"><small>© 2026 Lu Yuze</small><a class="more" href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></footer>
+<dialog id="search" aria-label="站内搜索">
+  <div class="query"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><input id="query" type="search" placeholder="搜索文章、项目和标签…" aria-label="搜索内容" autocomplete="off" autofocus>
+    <button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div id="results" aria-live="polite"></div>
 </dialog>
-<script>
-'use strict';
-const $ = selector => document.querySelector(selector);
-const root = document.documentElement;
-let en = false;
-const projects = [
-  ['老师先上传题目和评分标准。学生交一张手写作业照片，系统用 OCR 识别解题过程，再根据使用者的需求切换模式。老师可以查看得分和评语，学生可以自查出错的步骤。我们还在尝试把反馈写得更短，让学生一眼找到需要修改的地方。',
-   'Teachers upload the problem and grading criteria. OCR reads the handwritten solution from a photo. Teachers can review scores and feedback, while students can check individual steps. Our next challenge is making that feedback short enough to act on at a glance.'],
-  ['一道几何题通常只画出一种情况。高中时，我尝试把满足同一组条件的所有图形放在一起研究，观察一个点移动时，哪些关系依然成立。这项研究获得了青少年科技创新大赛数学类一等奖。',
-   'A geometry problem often shows a single diagram. In high school, I studied the family of diagrams that satisfy the same conditions, looking for relationships that survive as a point moves. The project won first prize in mathematics at a youth science and technology competition.'],
-  ['点开一个空白格，为什么旁边一大片格子会跟着翻开？我用 Java 的二维数组记录棋盘和格子状态，再用递归检查周围八个方向。每次先记录已经翻开的格子，避免走回头路。右键标记的格子也会被跳过。',
-   'Why does opening a single empty square reveal a whole region? I used two-dimensional Java arrays to track the board and each cell’s state. The recursive search marks each cell as open before visiting its eight neighbors, skipping flagged cells and avoiding repeated visits.']
-];
-const cards = [...document.querySelectorAll('.project')];
-const dialog = $('#detail');
-let current = 0;
-function showProject(i) {
-  current = i;
-  $('#index').textContent = 'PROJECT 0' + (i+1) + ' / 03';
-  $('#cover').style.setProperty('--tint', cards[i].style.getPropertyValue('--tint'));
-  $('#cover').replaceChildren(cards[i].querySelector('.art').cloneNode(true));
-  $('#detailTitle').textContent = cards[i].querySelector('strong').textContent;
-  $('#detailText').textContent = projects[i][Number(en)];
-  if (!dialog.open) dialog.showModal();
-  dialog.scrollTop = 0;
-}
-cards.forEach((card,i) => card.onclick = () => showProject(i));
-$('#another').onclick = () => showProject((current+1)%cards.length);
-$('.close').onclick = () => dialog.close();
-dialog.onclick = e => {
-  const r = dialog.getBoundingClientRect();
-  if (e.target === dialog && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)) dialog.close();
-};
-function updateNav(){
-  const nearEnd = window.innerHeight + window.scrollY >= root.scrollHeight - 3;
-  let id = nearEnd ? '#about' : $('#work').getBoundingClientRect().top < innerHeight*.38 ? '#work' : '#home';
-  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===id));
-}
-addEventListener('scroll',updateNav,{passive:true});
-addEventListener('resize',updateNav);
-
-// 用参数曲线建立管状曲面，按深度绘制网格。
-const canvas = $('#knot'), ctx = canvas.getContext('2d');
-const {sin,cos,PI,hypot} = Math, tau=2*PI;
-const shapes = [
-  {name:['三叶结','Trefoil knot'], radius:.68, count:168, tilt:-.29, spin:.16,
-   at:t=>[sin(t)+2*sin(2*t),cos(t)-2*cos(2*t),-sin(3*t)]},
-  {name:['环面','Torus'], radius:1.08, count:112, tilt:.88, spin:-.4,
-   at:t=>[2.25*cos(t),2.25*sin(t),0]},
-  {name:['八字结','Figure-eight knot'], radius:.42, count:224, tilt:.12, spin:.48,
-   at:t=>[(2+cos(2*t))*cos(3*t),(2+cos(2*t))*sin(3*t),sin(4*t)]}
-];
-let shape=0, ax=0, ay=0, mesh=[];
-const unit=v=>v.map(n=>n/hypot(...v));
-const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
-const sides=32;
-function build(i) {
-  shape = (i+shapes.length)%shapes.length;
-  const s=shapes[shape];
-  ax=s.tilt; ay=0;
-  mesh=Array.from({length:s.count},(_,k)=>{
-    const t=tau*k/s.count, p=s.at(t), q=s.at(t+.0001);
-    const tangent=unit(q.map((n,j)=>n-p[j]));
-    const normal=unit(cross(tangent,[0,0,1])), binormal=cross(tangent,normal);
-    return Array.from({length:sides},(_,j)=>{
-      const u=tau*j/sides;
-      return p.map((n,d)=>n+s.radius*(normal[d]*cos(u)+binormal[d]*sin(u)));
-    });
-  });
-  caption();draw();
-}
-function caption(){
-  $('#caption').innerHTML='FIG. 0'+(shape+1)+'<span>'+shapes[shape].name[Number(en)]+'</span>';
-}
-function draw() {
-  const style=getComputedStyle(root);
-  const ink=style.getPropertyValue('--ink').trim(), paper=style.getPropertyValue('--paper').trim();
-  const accent=style.getPropertyValue('--accent').trim();
-  const az=shapes[shape].spin, sx=sin(ax),cx=cos(ax),sy=sin(ay),cy=cos(ay),sz=sin(az),cz=cos(az);
-  let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
-  const points=mesh.map(row=>row.map(([x,y,z])=>{
-    const u=x*cy+z*sy, v=z*cy-x*sy, w=y*cx-v*sx;
-    const a=u*cz-w*sz,b=u*sz+w*cz;
-    left=Math.min(left,a);right=Math.max(right,a);top=Math.min(top,b);bottom=Math.max(bottom,b);
-    return [a,b,y*sx+v*cx];
-  }));
-  const zoom=Math.min(425/(right-left),355/(bottom-top));
-  for(const row of points) for(const p of row){
-    p[0]=280+zoom*(p[0]-(left+right)/2);
-    p[1]=207+zoom*(p[1]-(top+bottom)/2);
-  }
-  ctx.setTransform(canvas.width/560,0,0,canvas.height/420,0,0);
-  ctx.clearRect(0,0,560,420);
-  function dot(x,y,r){
-    ctx.fillStyle=accent;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
-  }
-  ctx.strokeStyle=ink;ctx.lineWidth=1.2;ctx.beginPath();
-  for(const [x,y] of [[83,83],[477,336],[66,267],[470,52]]){
-    ctx.moveTo(x-6,y);ctx.lineTo(x+6,y);ctx.moveTo(x,y-6);ctx.lineTo(x,y+6);
-  }
-  ctx.stroke();
-  ctx.save();ctx.translate(280,207);ctx.rotate(-.38);
-  ctx.setLineDash([5,6]);ctx.lineWidth=1;ctx.globalAlpha=.64;
-  ctx.beginPath();ctx.ellipse(0,0,259,106,0,0,tau);ctx.stroke();
-  ctx.globalAlpha=1;dot(259,0,9);dot(-259,0,6);ctx.restore();
-  const faces=[];
-  for(let i=0;i<points.length;i++){
-    const row=points[i],next=points[(i+1)%points.length];
-    for(let j=0;j<sides;j++){
-      const k=(j+1)%sides, a=row[j],b=next[j],c=next[k],d=row[k];
-      if ((b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0])>0) continue;
-      faces.push([a,b,c,d,a[2]+b[2]+c[2]+d[2],j]);
-    }
-  }
-  faces.sort((a,b)=>a[4]-b[4]);
-  ctx.lineJoin='round';ctx.lineCap='round';ctx.fillStyle=paper;
-  for(const [a,b,c,d,depth,j] of faces){
-    ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle=ink;ctx.lineWidth=1.12;
-    if(j%2===0){
-      ctx.beginPath();ctx.moveTo(d[0],d[1]);ctx.lineTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);
-    }else{
-      ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(d[0],d[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(b[0],b[1]);
-    }
-    ctx.stroke();
-  }
-  dot(112,65,11);dot(496,285,5);
-}
-let drag, pending=false;
-function redraw(){
-  if(pending)return;
-  pending=true;requestAnimationFrame(()=>{draw();pending=false});
-}
-canvas.onpointerdown=e=>{
-  canvas.setPointerCapture(e.pointerId);
-  drag={x:e.clientX,y:e.clientY,a:ax,b:ay,id:e.pointerId};
-};
-canvas.onpointermove=e=>{
-  if(!drag || drag.id!==e.pointerId)return;
-  ax=drag.a-(e.clientY-drag.y)*.012;
-  ay=drag.b+(e.clientX-drag.x)*.012;
-  redraw();
-};
-canvas.onlostpointercapture=()=>{drag=null};
-canvas.onkeydown=e=>{
-  const offsets={ArrowRight:[0,.14],ArrowLeft:[0,-.14],ArrowUp:[.14,0],ArrowDown:[-.14,0]};
-  if(!offsets[e.key])return;
-  e.preventDefault();ax+=offsets[e.key][0];ay+=offsets[e.key][1];redraw();
-};
-$('#prev').onclick=()=>build(shape-1);
-$('#next').onclick=()=>build(shape+1);
-const words=[...document.querySelectorAll('[data-en]')];
-words.forEach(el=>el.dataset.zh=el.textContent);
-function labels(){
-  const dark=root.classList.contains('dark');
-  const label=(selector,zh,english)=>{
-    const el=$(selector);
-    el.title=en?english:zh;el.setAttribute('aria-label',el.title);
-  };
-  label('#theme',dark?'切换浅色模式':'切换深色模式',dark?'Light mode':'Dark mode');
-  label('#prev','上一个图形','Previous shape');
-  label('#next','下一个图形','Next shape');
-  label('#knot','拖动或用方向键旋转图形','Drag or use arrow keys to rotate');
-  label('.close','关闭','Close');
-  label('#language','Switch to English','切换中文');
-}
-$('#language').onclick=()=>{
-  en=!en;
-  root.lang=en?'en':'zh-CN';
-  words.forEach(el=>el.textContent=en?el.dataset.en:el.dataset.zh);
-  $('#language').textContent=en?'中':'EN';
-  caption();labels();updateNav();
-};
-$('#theme').onclick=()=>{
-  root.classList.toggle('dark');labels();draw();
-  try{localStorage.setItem('yuze-theme',root.classList.contains('dark')?'dark':'light')}catch{}
-};
-try{root.classList.toggle('dark',localStorage.getItem('yuze-theme')==='dark')}catch{}
-labels();build(0);updateNav();
-</script>
+<dialog id="photo" aria-label="查看大图"><button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></dialog>
 </body>
 </html>
