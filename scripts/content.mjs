@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, extname, resolve } from 'node:path';
 import { parse } from 'yaml';
 import MarkdownIt from 'markdown-it';
@@ -43,6 +43,21 @@ export function img(value) {
   return encodeURI(path);
 }
 
+function projectVideo(data) {
+  if (!data.video) return null;
+  const file = data.video;
+  if (typeof file !== 'string' || !/^[^/\\?#]+\.mp4$/i.test(file) ||
+      !statSync('assets/video/' + file, {throwIfNoEntry:false})?.isFile()) {
+    throw new Error('请检查 assets/video 下的 MP4 文件名 ' + file);
+  }
+  const chapters = data.chapters ?? [];
+  if (!Array.isArray(chapters) || chapters.some(c =>
+    !Number.isInteger(c?.at) || c.at < 0 || !c.title)) {
+    throw new Error('视频章节需要起始秒数 at 和标题 title');
+  }
+  return {src: '/assets/video/' + encodeURIComponent(file), poster: data.poster ? img(data.poster) : null, chapters};
+}
+
 export function article(raw, file, section) {
   const slug = basename(file, extname(file));
   if (!/^[\p{L}\p{N}][\p{L}\p{N}._-]*$/u.test(slug)) throw new Error('文件名请使用中英文、数字、短横线或下划线');
@@ -67,6 +82,7 @@ export function article(raw, file, section) {
   const cover = data.cover ? img(data.cover) : shots[0]?.src;
   return {
     ...data, title, summary, cover, shots, date, tags, html, toc: env.toc, slug, section,
+    video: section === 'projects' ? projectVideo(data) : null,
     repo: data.repo ? url(data.repo) : null,
     demo: data.demo ? url(data.demo) : null,
     path: `/${section}/${encodeURIComponent(slug)}/`,

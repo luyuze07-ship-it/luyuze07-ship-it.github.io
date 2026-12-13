@@ -4,6 +4,12 @@ titleEn: AI homework grader
 summary: 手写识别、教师批改与学生自查
 summaryEn: Handwriting recognition and feedback
 cover: grader.svg
+video: grader.mp4
+poster: grader-demo.webp
+chapters:
+  - { at: 39, title: 教师批改, titleEn: Grading }
+  - { at: 142, title: 学生自查, titleEn: Self-check }
+  - { at: 171, title: 工作流程, titleEn: Workflow }
 order: 2
 tags: [OCR, AI, 教育]
 post: ai-feedback

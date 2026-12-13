@@ -76,6 +76,20 @@ post: trefoil
 - 有 `cover` 时沿用封面图，删掉该行就会自动使用第一张截图。点击截图可查看大图。没有公开仓库时，页面自动隐藏仓库按钮。
 - 界面和个人简介可切换中英文，项目和笔记可用 `titleEn`、`summaryEn` 补充英文标题和摘要。正文保留原文。
 
+### 添加演示视频
+
+把可公开的 MP4 放进 `assets/video/`，在项目 Markdown 文件头加入 `video`。可参考 [AI 智能作业批改器](content/projects/grader.md)。
+
+~~~yaml
+video: grader.mp4
+poster: grader-demo.webp
+chapters:
+  - { at: 39, title: 教师批改, titleEn: Grading }
+  - { at: 142, title: 学生自查, titleEn: Self-check }
+~~~
+
+`poster` 是播放前显示的图片，放在 `assets/img/`。列表卡片继续使用 `cover`。`chapters` 中的 `at` 是从开头算起的秒数。封面和章节都可省略。视频与网页会一起公开发布。
+
 ## 命令行和部署
 
 需要 Node.js 20 或更高版本、npm 和 Git。新设备首次使用时，先克隆仓库并登录有写入权限的 GitHub 账号。

@@ -69,7 +69,7 @@ function post(d) {
 }
 function project(d){
   return `<article class="project card" data-tags="${e(JSON.stringify(d.tags))}">
-    ${d.cover ? `<a href="${d.path}" class="preview" tabindex="-1" aria-hidden="true"><img loading="lazy" src="${e(d.cover)}" alt=""></a>`:''}
+    ${d.cover ? `<a href="${d.path}" class="preview" tabindex="-1" aria-hidden="true"><img loading="lazy" src="${e(d.cover)}" alt="">${d.video ? `<span class="video-badge">${tr('演示视频','Video demo')}</span>` : ''}</a>`:''}
     <div class="card-copy">
       <h3><a href="${d.path}">${tr(d.title,d.titleEn)} ${icon('arrow')}</a></h3>
       <p>${tr(d.summary,d.summaryEn)}</p>
@@ -116,6 +116,21 @@ function gallery(shots) {
   return shots.map(shot=>`<figure><a class="zoom" href="${e(shot.src)}"><img loading="lazy" src="${e(shot.src)}" alt="${e(shot.alt)}"></a>
     <figcaption>${e(shot.alt)}</figcaption></figure>`).join('');
 }
+function player({src, poster, chapters}) {
+  const timestamp = seconds => Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0');
+  return `<div class="video-demo">
+    <div class="movie">
+      <video controls playsinline preload="none" aria-labelledby="video-title" src="${e(src)}"${poster ? ` poster="${e(poster)}"` : ''}>
+        <a href="${e(src)}">${tr('打开演示视频','Open video')}</a>
+      </video>
+      <button class="play" hidden aria-label="播放演示视频"></button>
+    </div>
+    ${chapters.length ? `<div class="chapters" hidden>${chapters.map(c=>
+      `<button data-seek="${c.at}"><b>${timestamp(c.at)}</b>${tr(c.title,c.titleEn)}</button>`
+    ).join('')}</div>` : ''}
+    <a class="more video-fallback" hidden href="${e(src)}" ${ext}>${tr('在新窗口打开视频','Open video in a new tab')} ${icon('external')}</a>
+  </div>`;
+}
 function knot(){
   return `<figure class="stage" id="demo">
     <canvas width="1120" height="840" tabindex="0" id="knot" aria-label="拖动或用方向键旋转图形"></canvas>
@@ -129,17 +144,19 @@ function knot(){
 }
 export function detail(d, next) {
   const blog = d.section==='blog';
+  const toc = d.toc.map(t=>`<a href="#${t.id}">${e(t.title)}</a>`);
+  if (d.video) toc.unshift(`<a href="#video-title">${tr('项目演示','Video demo')}</a>`);
   const more = blog?back('/blog/','全部文章','All posts'):back('/projects/','全部项目','All projects');
   return layout(d.section,d.title,`<div class="wrap page reader">
     <article>
       ${more}
       <h1>${tr(d.title,d.titleEn)}</h1>
-      ${blog?label(d,true):`<div class="actions">
+      ${blog?label(d,true):`<div class="actions">${d.video?`<h2 id="video-title">${tr('项目演示','Video demo')}</h2>`:''}
         ${d.repo?`<a href="${e(d.repo)}" class="btn primary" ${ext}>${icon('github')}${tr('项目仓库','Repository')} ${icon('external')}</a>`:''}
         ${d.demo?`<a href="${e(d.demo)}" class="btn" ${ext}>${tr('在线体验','Live demo')} ${icon('external')}</a>`:''}
         ${d.post?`<a class="more" href="/blog/${encodeURIComponent(d.post)}/">${tr('阅读笔记','Read post')}${icon('arrow')}</a>`:''}
       </div>`}
-      ${!blog && !d.shots.length && d.cover?`<img class="project-illustration" src="${e(d.cover)}" alt="${e(d.title)}">`:''}
+      ${d.video ? player(d.video) : !blog && !d.shots.length && d.cover?`<img class="project-illustration" src="${e(d.cover)}" alt="${e(d.title)}">`:''}
       <div class="prose" lang="zh-CN">${d.html}</div>
       ${d.interactive === 'knot' ? knot() : ''}
       ${gallery(d.shots)}
@@ -147,7 +164,7 @@ export function detail(d, next) {
         <strong>${tr(next.title,next.titleEn)} ${icon('arrow')}</strong></a>`:''}
     </article>
     <aside><div class="index">
-      ${d.toc.length ? `<h2>${tr('本页目录','On this page')}</h2>${d.toc.map(t=>`<a href="#${t.id}">${e(t.title)}</a>`).join('')}` : ''}
+      ${toc.length ? `<h2>${tr('本页目录','On this page')}</h2>${toc.join('')}` : ''}
       ${d.interactive === 'knot'?`<a href="#demo">${tr('交互演示','Interactive demo')}</a>`:''}
       <div class="tags">${d.tags.map(t=>`<a href="/${d.section}/?tag=${encodeURIComponent(t)}">${e(t)}</a>`).join('')}</div>
     </div></aside>

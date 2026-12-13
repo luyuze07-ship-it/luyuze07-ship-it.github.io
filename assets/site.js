@@ -26,6 +26,7 @@
     label($('#language'),t('Switch to English','切换中文'));
     label($('#theme'),dark ? t('切换浅色模式','Light mode') : t('切换深色模式','Dark mode'));
     label($('#find'),t('站内搜索','Search'));
+    if ($('.play')) label($('.play'),t('播放演示视频','Play demo video'));
     label(menu, t('切换导航','Toggle navigation'));
     all('[data-close]').forEach(btn=>label(btn,t('关闭','Close')));
     query.placeholder = t('搜索文章、项目和标签…','Search posts, projects and tags…');
@@ -135,6 +136,40 @@
       large.alt = img.alt;
       photo.showModal();
     };
+  }
+
+  const video = $('.movie video');
+  if (video) {
+    const play = $('.play');
+    const chapters = $('.chapters');
+    const fallback = $('.video-fallback');
+    // 封面可整幅点击，开始播放后交给浏览器原生控件。
+    if (video.poster) {
+      video.controls = false;
+      play.hidden = false;
+    }
+    if (chapters) chapters.hidden = false;
+    function start(at) {
+      video.controls = true;
+      play.hidden = true;
+      if (at !== undefined) video.currentTime = at;
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') fallback.hidden = false;
+      });
+    }
+    play.onclick = () => {
+      start();
+      video.focus({preventScroll:true});
+    };
+    video.onplay = () => { video.controls = true; play.hidden = true; fallback.hidden = true; };
+    video.onerror = () => {
+      play.hidden = true;
+      if (chapters) chapters.hidden = true;
+      fallback.hidden = false;
+    };
+    all('[data-seek]').forEach(button => {
+      button.onclick = () => start(Number(button.dataset.seek));
+    });
   }
 
   const filters = all('[data-tag]');

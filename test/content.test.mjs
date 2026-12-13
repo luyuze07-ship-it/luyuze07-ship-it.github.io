@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { article, entries, img, url } from '../scripts/content.mjs';
+import { detail } from '../scripts/views.mjs';
 
 test('普通 Markdown 从一级标题、首段和文件名提取信息，兼容 BOM 和 CRLF', () => {
   const slug = '2024-02-29-笔记';
@@ -73,6 +74,22 @@ screenshots:
   assert.equal(project.cover, project.shots[0].src);
   assert.equal(project.repo, 'https://example.org/source');
   assert.equal(project.demo, 'https://example.org/');
+});
+
+test('项目视频仅接受本地 MP4，章节必须提供有效秒数和标题', () => {
+  const project = fields => article('---\n' + fields + '\n---', 'demo.md', 'projects');
+  assert.throws(() => project('video: ../test.mp4'), /MP4/);
+  assert.throws(() => project('video: missing-file.mp4'), /MP4/);
+  assert.equal(project('title: 示例').video, null);
+  for (const file of readdirSync('assets/video').filter(name=>/\.mp4$/i.test(name))) {
+    const fields = 'video: ' + JSON.stringify(file);
+    assert.throws(() => project(fields + '\nchapters: [{ at: -1, title: 开头 }]'), /章节/);
+    const demo = project(fields + '\nchapters: [{ at: 65, title: 操作 }]');
+    assert.equal(demo.video.src, '/assets/video/' + encodeURIComponent(file));
+    const html = detail(demo);
+    assert.match(html, /<video controls playsinline preload="none"/);
+    assert.match(html, /data-seek="65"><b>1:05<\/b>操作/);
+  }
 });
 
 test('拒绝错误日期、标签、未闭合的 YAML 和非法文件名', () => {

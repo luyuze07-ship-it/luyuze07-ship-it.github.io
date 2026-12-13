@@ -29,12 +29,21 @@
     <article>
       <a class="more back" href="/projects/"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg> <span data-en="All projects">全部项目</span></a>
       <h1><span data-en="AI homework grader">AI 智能作业批改器</span></h1>
-      <div class="actions">
+      <div class="actions"><h2 id="video-title"><span data-en="Video demo">项目演示</span></h2>
 
 
         <a class="more" href="/blog/ai-feedback/"><span data-en="Read post">阅读笔记</span><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
       </div>
-      <img class="project-illustration" src="/assets/img/grader.svg" alt="AI 智能作业批改器">
+      <div class="video-demo">
+    <div class="movie">
+      <video controls playsinline preload="none" aria-labelledby="video-title" src="/assets/video/grader.mp4" poster="/assets/img/grader-demo.webp">
+        <a href="/assets/video/grader.mp4"><span data-en="Open video">打开演示视频</span></a>
+      </video>
+      <button class="play" hidden aria-label="播放演示视频"></button>
+    </div>
+    <div class="chapters" hidden><button data-seek="39"><b>0:39</b><span data-en="Grading">教师批改</span></button><button data-seek="142"><b>2:22</b><span data-en="Self-check">学生自查</span></button><button data-seek="171"><b>2:51</b><span data-en="Workflow">工作流程</span></button></div>
+    <a class="more video-fallback" hidden href="/assets/video/grader.mp4" target="_blank" rel="noopener noreferrer"><span data-en="Open video in a new tab">在新窗口打开视频</span> <svg class="icon external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a>
+  </div>
       <div class="prose" lang="zh-CN"><p>老师先上传题目和评分标准。学生交一张手写作业照片，系统用 OCR 识别解题过程，再根据使用者的需求切换模式。</p>
 <h2 id="part-1">给老师的批改视图</h2>
 <p>老师可以查看得分和评语。纸上的算式和识别出的文本可能有出入，所以核对解题过程时，原图也很重要。</p>
@@ -47,7 +56,7 @@
         <strong><span data-en="Configuration spaces">一些简单几何题的构型空间</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></strong></a>
     </article>
     <aside><div class="index">
-      <h2><span data-en="On this page">本页目录</span></h2><a href="#part-1">给老师的批改视图</a><a href="#part-2">给学生的自查视图</a>
+      <h2><span data-en="On this page">本页目录</span></h2><a href="#video-title"><span data-en="Video demo">项目演示</span></a><a href="#part-1">给老师的批改视图</a><a href="#part-2">给学生的自查视图</a>
 
       <div class="tags"><a href="/projects/?tag=OCR">OCR</a><a href="/projects/?tag=AI">AI</a><a href="/projects/?tag=%E6%95%99%E8%82%B2">教育</a></div>
     </div></aside>
