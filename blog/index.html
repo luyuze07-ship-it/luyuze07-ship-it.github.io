@@ -4,19 +4,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>博客 · 卢禹泽 · Lu Yuze</title>
-  <meta name="description" content="我喜欢用代码画几何图形，也在探索 AI 如何帮助学习。这里记录我的技术笔记和项目实践。">
+  <title data-en="Blog · Lu Yuze">博客 · 卢禹泽 · Lu Yuze</title>
+  <meta name="description" content="关于几何、AI 和编程的学习笔记，含数学公式、代码和互动实验。">
+  <meta name="author" content="卢禹泽">
+  <link rel="canonical" href="https://luyuze07-ship-it.github.io/blog/">
+  <meta property="og:title" content="博客 · 卢禹泽 · Lu Yuze">
+  <meta property="og:description" content="关于几何、AI 和编程的学习笔记，含数学公式、代码和互动实验。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luyuze07-ship-it.github.io/blog/">
+  <meta property="og:image" content="https://luyuze07-ship-it.github.io/assets/img/campus.webp">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="卢禹泽的博客">
   <link rel="icon" href="/assets/cat.svg">
   <script>try{document.documentElement.classList.toggle("dark",localStorage.getItem("yuze-theme")==="dark")}catch{}</script>
 
-  <link rel="stylesheet" href="/assets/site.css">
-  <script defer src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=511433d75485">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=27a1a11e3179">
+
+  <script defer src="/assets/site.js?v=1096e18ab374"></script>
 </head>
 <body id="top">
+<a class="skip" href="#main"><span data-en="Skip to content">跳到正文</span></a>
 <header class="header">
   <div class="wrap bar">
     <a href="/" class="logo"><img src="/assets/cat.svg" width="38" height="35" alt="">Lu Yuze</a>
-    <nav id="nav" aria-label="主导航"><a href="/" ><span data-en="Home">首页</span></a><a href="/blog/" aria-current="page"><span data-en="Blog">博客</span></a><a href="/projects/" ><span data-en="Projects">项目</span></a><a href="/about/" ><span data-en="About">关于我</span></a></nav>
+    <nav id="nav" aria-label="主导航"><a href="/" ><span data-en="Home">首页</span></a><a href="/experience/" ><span data-en="Journey">经历</span></a><a href="/honors/" ><span data-en="Honors">荣誉</span></a><a href="/projects/" ><span data-en="Projects">项目</span></a><a href="/lab/" ><span data-en="Lab">实验室</span></a><a href="/blog/" aria-current="page"><span data-en="Blog">博客</span></a><a href="/about/" ><span data-en="About">关于我</span></a><a class="mobile-cv" href="/resume/" ><span data-en="Résumé">简历</span></a></nav>
     <div class="tools">
       <button class="find" id="find" aria-label="搜索" title="搜索"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><kbd>⌘ K</kbd></button>
       <button class="plain" id="language" aria-label="Switch to English">EN</button>
@@ -25,41 +36,66 @@
     </div>
   </div>
 </header>
-<main><div class="wrap page">
-    <h1><svg class="pixel" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1c1d2b" d="M4 1h15v2h2v17h-2v2H4v-2H2V3h2z"/><path fill="#ffc734" d="M4 3h15v13H4z"/><path fill="#fa8f34" d="M4 3h3v13H4z"/><path fill="#fffbea" d="M4 18h15v2H4zM9 6h8v4H9z"/><path fill="#1c1d2b" d="M10 7h6v1h-6zm3 10h3v6l-1.5-1-1.5 1z"/></svg><span data-en="Blog">博客</span></h1>
+<main id="main"><div class="wrap page listing">
+    <div class="section-top">
+      <h1><svg class="pixel pixel-blog" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1c1d2b" d="M4 1h15v2h2v17h-2v2H4v-2H2V3h2z"/><path fill="#ffc734" d="M4 3h15v13H4z"/><path fill="#fa8f34" d="M4 3h3v13H4z"/><path fill="#fffbea" d="M4 18h15v2H4zM9 6h8v4H9z"/><path fill="#1c1d2b" d="M10 7h6v1h-6zm3 10h3v6l-1.5-1-1.5 1z"/></svg><span data-en="Blog">博客</span></h1>
+      <div class="list-tools">
+        <a href="/feed.xml"><svg class="icon rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>RSS</a>
+        <button class="plain" data-view="cards" aria-pressed="true" aria-label="卡片视图" hidden><svg class="icon grid" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+        <button class="plain" data-view="rows" aria-pressed="false" aria-label="列表视图" hidden><svg class="icon list" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></svg></button>
+      </div>
+    </div>
     <div class="filters" role="group" aria-label="按标签筛选">
       <button data-tag="" aria-pressed="true"><span data-en="All">全部</span> <span>3</span></button>
-      <button data-tag="数学可视化" aria-pressed="false">数学可视化</button><button data-tag="Canvas" aria-pressed="false">Canvas</button><button data-tag="JavaScript" aria-pressed="false">JavaScript</button><button data-tag="Java" aria-pressed="false">Java</button><button data-tag="递归" aria-pressed="false">递归</button><button data-tag="算法" aria-pressed="false">算法</button><button data-tag="人工智能" aria-pressed="false">人工智能</button><button data-tag="教育" aria-pressed="false">教育</button><button data-tag="OCR" aria-pressed="false">OCR</button></div>
+      <button data-tag="数学可视化" aria-pressed="false"><span data-en="Math visualization">数学可视化</span></button><button data-tag="Canvas" aria-pressed="false">Canvas</button><button data-tag="JavaScript" aria-pressed="false">JavaScript</button><button data-tag="Java" aria-pressed="false">Java</button><button data-tag="递归" aria-pressed="false"><span data-en="Recursion">递归</span></button><button data-tag="算法" aria-pressed="false"><span data-en="Algorithms">算法</span></button><button data-tag="人工智能" aria-pressed="false"><span data-en="AI">人工智能</span></button><button data-tag="教育" aria-pressed="false"><span data-en="Education">教育</span></button><button data-tag="OCR" aria-pressed="false">OCR</button></div>
     <div class="cards "><a class="post card" href="/blog/trefoil/" data-tags="[&quot;数学可视化&quot;,&quot;Canvas&quot;,&quot;JavaScript&quot;]">
-    <div class="thumb"><img src="/assets/img/trefoil.webp" alt=""></div>
-    <div class="card-copy"><div class="meta"><span class="topic">数学可视化</span>
+    <div class="thumb"><img loading="lazy" src="/assets/img/trefoil.webp" alt=""></div>
+    <div class="card-copy"><div class="meta"><span class="topic"><span data-en="Math visualization">数学可视化</span></span>
   <time datetime="2026-12-12"><svg class="icon calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>2026.12.12</time>
   </div>
-      <h3>三叶结交叉处，哪段线在上面？</h3><p>从一个有两个高度的交点出发，看看参数方程里的第三个坐标，怎样决定画布上的遮挡关系。</p>
+      <h3><span data-en="Which strand of the trefoil goes over?">三叶结交叉处，哪段线在上面？</span></h3><p><span data-en="Use a crossing with two distinct heights to understand how depth controls the drawing order.">从一个有两个高度的交点出发，看看参数方程里的第三个坐标，怎样决定画布上的遮挡关系。</span></p>
     </div>
   </a><a class="post card" href="/blog/flood-fill/" data-tags="[&quot;Java&quot;,&quot;递归&quot;,&quot;算法&quot;]">
-    <div class="thumb"><img src="/assets/img/flood-fill.webp" alt=""></div>
+    <div class="thumb"><img loading="lazy" src="/assets/img/flood-fill.webp" alt=""></div>
     <div class="card-copy"><div class="meta"><span class="topic">Java</span>
   <time datetime="2026-12-12"><svg class="icon calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>2026.12.12</time>
   </div>
-      <h3>Java 扫雷如何递归翻开一片？</h3><p>拿一张九宫格追踪递归调用，找出空白格的展开边界，顺便看看标记已访问的时机为什么重要。</p>
+      <h3><span data-en="How recursion opens a patch of cells in Java">Java 扫雷如何递归翻开一片？</span></h3><p><span data-en="Trace a nine-cell grid to see where expansion stops and why each cell must be marked first.">拿一张九宫格追踪递归调用，找出空白格的展开边界，顺便看看标记已访问的时机为什么重要。</span></p>
     </div>
   </a><a class="post card" href="/blog/ai-feedback/" data-tags="[&quot;人工智能&quot;,&quot;教育&quot;,&quot;OCR&quot;]">
-    <div class="thumb"><img src="/assets/img/ai-feedback.webp" alt=""></div>
-    <div class="card-copy"><div class="meta"><span class="topic">人工智能</span>
+    <div class="thumb"><img loading="lazy" src="/assets/img/ai-feedback.webp" alt=""></div>
+    <div class="card-copy"><div class="meta"><span class="topic"><span data-en="AI">人工智能</span></span>
   <time datetime="2026-12-12"><svg class="icon calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>2026.12.12</time>
   </div>
-      <h3>AI 说这一步错了，先核对什么？</h3><p>一道含括号的一元一次方程，能帮我们分清手写识别出错、推理出错和反馈不够具体这三种情况。</p>
+      <h3><span data-en="When an AI grader flags a mistake">AI 说这一步错了，先核对什么？</span></h3><p><span data-en="A pair of parentheses can tell us whether to check the handwriting recognition, the reasoning or the feedback.">一道含括号的一元一次方程，能帮我们分清手写识别出错、推理出错和反馈不够具体这三种情况。</span></p>
     </div>
   </a></div>
   </div></main>
-<footer class="wrap"><small>© 2026 Lu Yuze</small><a class="more" href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></footer>
-<dialog id="search" aria-label="站内搜索">
+<footer class="wrap">
+  <small>© 2026 Lu Yuze</small>
+  <div class="foot-links">
+    <a href="/resume/"><span data-en="Résumé">简历</span></a>
+    <a href="/about/#contact"><span data-en="Contact">联系我</span></a>
+    <a href="https://github.com/luyuze07-ship-it" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="/feed.xml"><svg class="icon rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS</a>
+  </div>
+  <a class="more" href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</footer>
+<dialog id="search" data-index="/assets/search.json?v=add24336c5e7" aria-label="站内搜索">
   <div class="query"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><input id="query" type="search" placeholder="搜索文章、项目和标签…" aria-label="搜索内容" autocomplete="off" autofocus>
     <button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
   </div>
   <div id="results" aria-live="polite"></div>
 </dialog>
-<dialog id="photo" aria-label="查看大图"><button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></dialog>
+<dialog id="photo" aria-label="查看大图">
+  <div class="photo-bar">
+    <button class="plain back" data-photo-step="-1" aria-label="上一张"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <span id="photo-counter"></span>
+    <button class="plain" data-photo-step="1" aria-label="下一张"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="photo-frame"></div><p id="photo-caption" aria-live="polite"></p>
+</dialog>
+<span id="notice" role="status"></span>
 </body>
 </html>

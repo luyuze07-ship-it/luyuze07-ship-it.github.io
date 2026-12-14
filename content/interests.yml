@@ -1,0 +1,25 @@
+# 每条兴趣用一个具体问题来说明，附上可以打开的项目、实验或笔记。
+- title: 几何与可视化
+  titleEn: Geometry and visualization
+  question: 当一个点移动时，哪些几何关系依旧成立？
+  questionEn: Which relationships survive when a point moves?
+  tools: [几何, Canvas, JavaScript]
+  links:
+    - { href: /projects/geometry/, title: 构型空间, titleEn: Configuration spaces }
+    - { href: '/lab/?demo=knot', title: 旋转三叶结, titleEn: Rotate the trefoil }
+- title: AI 与学习
+  titleEn: AI and learning
+  question: 学生读完一条批改意见，能不能自己找出问题？
+  questionEn: Can a student use the feedback to find a mistake?
+  tools: [OCR, AI, 教育]
+  links:
+    - { href: /projects/grader/, title: 批改器演示, titleEn: Grader demo }
+    - { href: /blog/ai-feedback/, title: 核对反馈, titleEn: Checking feedback }
+- title: 编程与算法
+  titleEn: Programming and algorithms
+  question: 点开一个空白格，程序怎么知道应该在哪停下？
+  questionEn: How does a recursive search know when to stop?
+  tools: [Java, Swing, C++]
+  links:
+    - { href: /projects/mines/, title: Java 扫雷, titleEn: Java project }
+    - { href: '/lab/?demo=recursion', title: 运行递归, titleEn: Trace recursion }

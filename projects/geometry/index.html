@@ -4,19 +4,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>一些简单几何题的构型空间 · 卢禹泽 · Lu Yuze</title>
-  <meta name="description" content="从一道几何题出发，研究所有可能的构型">
+  <title data-en="Configuration spaces of simple solids · Lu Yuze">一些简单几何体的构型空间 · 卢禹泽 · Lu Yuze</title>
+  <meta name="description" content="保留同一组几何条件，观察点的移动如何改变图形，以及哪些位置必须排除。">
+  <meta name="author" content="卢禹泽">
+  <link rel="canonical" href="https://luyuze07-ship-it.github.io/projects/geometry/">
+  <meta property="og:title" content="一些简单几何体的构型空间 · 卢禹泽 · Lu Yuze">
+  <meta property="og:description" content="保留同一组几何条件，观察点的移动如何改变图形，以及哪些位置必须排除。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luyuze07-ship-it.github.io/projects/geometry/">
+  <meta property="og:image" content="https://luyuze07-ship-it.github.io/assets/img/campus.webp">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="卢禹泽的博客">
   <link rel="icon" href="/assets/cat.svg">
   <script>try{document.documentElement.classList.toggle("dark",localStorage.getItem("yuze-theme")==="dark")}catch{}</script>
+  <link rel="stylesheet" href="/assets/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/site.css?v=511433d75485">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=27a1a11e3179">
 
-  <link rel="stylesheet" href="/assets/site.css">
-  <script defer src="/assets/site.js"></script>
+  <script defer src="/assets/site.js?v=1096e18ab374"></script>
 </head>
 <body id="top">
+<a class="skip" href="#main"><span data-en="Skip to content">跳到正文</span></a>
 <header class="header">
   <div class="wrap bar">
     <a href="/" class="logo"><img src="/assets/cat.svg" width="38" height="35" alt="">Lu Yuze</a>
-    <nav id="nav" aria-label="主导航"><a href="/" ><span data-en="Home">首页</span></a><a href="/blog/" ><span data-en="Blog">博客</span></a><a href="/projects/" aria-current="page"><span data-en="Projects">项目</span></a><a href="/about/" ><span data-en="About">关于我</span></a></nav>
+    <nav id="nav" aria-label="主导航"><a href="/" ><span data-en="Home">首页</span></a><a href="/experience/" ><span data-en="Journey">经历</span></a><a href="/honors/" ><span data-en="Honors">荣誉</span></a><a href="/projects/" aria-current="page"><span data-en="Projects">项目</span></a><a href="/lab/" ><span data-en="Lab">实验室</span></a><a href="/blog/" ><span data-en="Blog">博客</span></a><a href="/about/" ><span data-en="About">关于我</span></a><a class="mobile-cv" href="/resume/" ><span data-en="Résumé">简历</span></a></nav>
     <div class="tools">
       <button class="find" id="find" aria-label="搜索" title="搜索"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><kbd>⌘ K</kbd></button>
       <button class="plain" id="language" aria-label="Switch to English">EN</button>
@@ -25,39 +36,103 @@
     </div>
   </div>
 </header>
-<main><div class="wrap page reader">
+<main id="main"><div class="wrap page reader">
+
     <article>
-      <a class="more back" href="/projects/"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg> <span data-en="All projects">全部项目</span></a>
-      <h1><span data-en="Configuration spaces">一些简单几何题的构型空间</span></h1>
+      <div class="reader-tools"><a class="more back" href="/projects/"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg> <span data-en="All projects">全部项目</span></a>
+        <button class="more share" hidden><svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg> <span data-en="Copy link">分享链接</span></button>
+      </div>
+      <h1><span data-en="Configuration spaces of simple solids">一些简单几何体的构型空间</span></h1>
       <div class="actions">
+        <span class="role"><span data-en="High school research">高中研究</span></span>
+        <a class="more proof" href="/honors/#beijing" data-proof="/assets/img/awards/beijing.webp" data-photo-title="第44届北京青少年科技创新大赛 · 青少年科技创新成果竞赛一等奖" data-photo-en="44th Beijing Youth Science Creation Competition · First prize for a student research project">
+    <svg class="icon file" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10l5 5v15H5zM14 2v6h6M9 12h7M9 16h5"/></svg><span data-en="View certificate">查看证书</span></a>
+        <a href="/lab/?demo=triangle" class="btn primary"><span data-en="Try it">动手试试</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
 
 
 
       </div>
-      <img class="project-illustration" src="/assets/img/geometry.svg" alt="一些简单几何题的构型空间">
+      <img class="project-illustration" src="/assets/img/geometry.svg" alt="一些简单几何体的构型空间" data-alt-en="Configuration spaces of simple solids">
       <div class="prose" lang="zh-CN"><p>一道几何题通常只画出一种情况。高中时，我尝试把满足同一组条件的所有图形放在一起研究，观察一个点移动时，哪些关系依然成立。</p>
 <h2 id="part-1">同一组条件下，图形可以怎么变？</h2>
 <p>举个例子，固定线段的两个端点，再让第三个点到这两个端点的距离始终相等。这个点可以在垂直平分线上移动。如果要求三个点组成一个三角形，就要去掉线段的中点。图上看似相邻的两种位置，有时无法在保持全部条件的情况下连续地变到一起。</p>
-<p>这项研究获得了青少年科技创新大赛数学类一等奖。</p>
+<h2 id="part-2">试着让三角形翻到另一侧</h2>
+<p>在<a href="/lab/?demo=triangle">互动实验室</a>里，底边固定为 6，把顶点到这条直线的有向距离记为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span>。两条腰的长度都是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>9</mn><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{9+h^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1266em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9134em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">9</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-2.8734em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1266em;"><span></span></span></span></span></span></span></span></span>，面积是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi mathvariant="normal">∣</mi><mi>h</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">3|h|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">3∣</span><span class="mord mathnormal">h</span><span class="mord">∣</span></span></span></span>。把 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> 从正数慢慢调到负数，会发现两边的图形都很好画，恰好在中间却构不成三角形。</p>
+<p>这个小例子展示了构型空间里的一件事。哪怕只排除一个位置，也可能把一条连续的路径分成两段。</p>
+<h2 id="part-3">研究成果</h2>
+<p>2025 年 3 月，《一些简单几何体的构型空间》获得第44届北京青少年科技创新大赛青少年科技创新成果竞赛一等奖。</p>
+</div>
+      <div class="prose" lang="en" hidden><p>A geometry problem usually comes with a single diagram. In high school, I wanted to see all the figures that fit the same conditions. What would stay the same if I moved one point?</p>
+<h2 data-part="part-1">How much freedom do the constraints leave?</h2>
+<p>Fix the endpoints of a line segment. A third point that stays equally far from both endpoints can move along the perpendicular bisector. If the three points must form a triangle, we have to exclude the midpoint of the segment. Two positions that look very close can now be impossible to connect without breaking a rule.</p>
+<h2 data-part="part-2">Move the vertex across the base</h2>
+<p>In the <a href="/lab/?demo=triangle">interactive example</a>, the base is six units long. Let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> be the signed distance from the vertex to the line through the base. The two equal sides each have length <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>9</mn><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{9+h^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1266em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9134em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">9</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-2.8734em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1266em;"><span></span></span></span></span></span></span></span></span> and the area is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi mathvariant="normal">∣</mi><mi>h</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">3|h|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">3∣</span><span class="mord mathnormal">h</span><span class="mord">∣</span></span></span></span>. Drag the vertex until <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> changes from positive to negative. There is a triangle on either side, but it disappears at zero.</p>
+<p>This is one way to picture a configuration space. Excluding a single position can split a continuous path into two parts.</p>
+<h2 data-part="part-3">Recognition</h2>
+<p>In March 2025, my project <em>Configuration Spaces of Simple Solids</em> won first prize in the student research category at the 44th Beijing Youth Science Creation Competition.</p>
 </div>
 
 
+      <div class="related">
+        <a href="/lab/?demo=triangle"><svg class="pixel pixel-lab" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1c1d2b" d="M7 1h10v2h-1v7h2v2h2v3h2v6h-2v2H4v-2H2v-6h2v-3h2v-2h2V3H7z"/><path fill="#fff" d="M10 3h4v8h2v3H8v-3h2z"/><path fill="#5ddbbe" d="M6 14h12v2h2v5H4v-5h2z"/><path fill="#fff" d="M7 16h2v2H7zm6 2h2v2h-2z"/><path fill="#208f87" d="M10 10h2v2h-2z"/></svg><span><span data-en="Experiment">互动实验</span> · <span data-en="Triangles">等腰三角形</span></span><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+
+      </div>
       <a class="next-item" href="/projects/mines/"><small><span data-en="Next project">下一个项目</span></small>
         <strong><span data-en="Minesweeper in Java">Java 扫雷</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></strong></a>
     </article>
     <aside><div class="index">
-      <h2><span data-en="On this page">本页目录</span></h2><a href="#part-1">同一组条件下，图形可以怎么变？</a>
+      <h2><span data-en="On this page">本页目录</span></h2><a href="#part-1"><span data-en="How much freedom do the constraints leave?">同一组条件下，图形可以怎么变？</span></a><a href="#part-2"><span data-en="Move the vertex across the base">试着让三角形翻到另一侧</span></a><a href="#part-3"><span data-en="Recognition">研究成果</span></a>
 
-      <div class="tags"><a href="/projects/?tag=%E5%87%A0%E4%BD%95">几何</a><a href="/projects/?tag=%E6%95%B0%E5%AD%A6%E7%A0%94%E7%A9%B6">数学研究</a></div>
+      <div class="tags"><a href="/projects/?tag=%E5%87%A0%E4%BD%95"><span data-en="Geometry">几何</span></a><a href="/projects/?tag=%E6%95%B0%E5%AD%A6%E7%A0%94%E7%A9%B6"><span data-en="Math research">数学研究</span></a></div>
     </div></aside>
   </div></main>
-<footer class="wrap"><small>© 2026 Lu Yuze</small><a class="more" href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></footer>
-<dialog id="search" aria-label="站内搜索">
+<footer class="wrap">
+  <small>© 2026 Lu Yuze</small>
+  <div class="foot-links">
+    <a href="/resume/"><span data-en="Résumé">简历</span></a>
+    <a href="/about/#contact"><span data-en="Contact">联系我</span></a>
+    <a href="https://github.com/luyuze07-ship-it" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="/feed.xml"><svg class="icon rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS</a>
+  </div>
+  <a class="more" href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</footer>
+<dialog id="search" data-index="/assets/search.json?v=add24336c5e7" aria-label="站内搜索">
   <div class="query"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><input id="query" type="search" placeholder="搜索文章、项目和标签…" aria-label="搜索内容" autocomplete="off" autofocus>
     <button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
   </div>
   <div id="results" aria-live="polite"></div>
 </dialog>
-<dialog id="photo" aria-label="查看大图"><button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></dialog>
+<dialog id="photo" aria-label="查看大图">
+  <div class="photo-bar">
+    <button class="plain back" data-photo-step="-1" aria-label="上一张"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <span id="photo-counter"></span>
+    <button class="plain" data-photo-step="1" aria-label="下一张"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="photo-frame"></div><p id="photo-caption" aria-live="polite"></p>
+</dialog>
+<span id="notice" role="status"></span>
 </body>
 </html>

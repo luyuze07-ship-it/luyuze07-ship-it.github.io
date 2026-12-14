@@ -1,0 +1,47 @@
+- id: triangle
+  label: 等腰三角形
+  labelEn: Triangles
+  question: 一样的条件，能画出多少个三角形？
+  questionEn: How many triangles fit the same conditions?
+  lead: 固定 A 和 B，相距 6 个单位。拖动 P，始终让它到两个端点的距离相等。试着把它从直线上方移到下方。
+  leadEn: A and B are six units apart. Drag P from above the line to below it, keeping P equally far from A and B.
+  insight: 所有可选的 P 都在垂直平分线上。去掉中点，剩下两条分开的射线。想从一边连续走到另一边，就得经过三角形消失的那一刻。
+  insightEn: Every possible P lies on the perpendicular bisector. Removing the midpoint leaves two separate rays. Any continuous path between them must pass through a degenerate triangle.
+  links:
+    - {href: /projects/geometry/, title: 几何研究, titleEn: Geometry project}
+- id: recursion
+  label: 递归展开
+  labelEn: Recursion
+  question: 点一下，为什么会展开一整片？
+  questionEn: How does one click spread across a grid?
+  lead: 从任意一个格子出发，逐步跟踪一次递归。0 会继续访问八个方向，1 会停下，右上角的障碍不能进入。
+  leadEn: Pick a starting cell and follow the recursive calls. A zero visits eight neighbors, a one stops, and the top right cell is blocked.
+  insight: 对照试一试。从左下角出发，能访问 8 格。标记中间一格后只剩 7 格。如果直接从数字 1 出发，就只会访问它自己。
+  insightEn: Start at the bottom left to visit eight cells. Block the center to visit just seven. Starting on a one visits only that cell.
+  links:
+    - {href: /projects/mines/, title: Java 项目, titleEn: Java project}
+    - {href: /blog/flood-fill/, title: 查看递归代码, titleEn: Read the code}
+- id: feedback
+  label: 批改纠错
+  labelEn: AI feedback
+  question: 这道题，究竟是谁看错了？
+  questionEn: Who made the mistake?
+  lead: 这是一份模拟作业。批改器说第二行的符号错了。先找出它看到的算式，再决定要不要采纳这条反馈。
+  leadEn: In this example a grader flags a sign error in line two. Check the equation it read before accepting the feedback.
+  insight: 把答案 x = −1 代回纸上的原式，左边等于 3。少了一对括号，左边就成了 −1。核对输入也能帮助判断一条反馈是否可信。
+  insightEn: Substituting x = −1 into the original gives 3 on the left. Without the parentheses it gives −1. Verifying the input helps you assess the feedback.
+  links:
+    - {href: '/projects/grader/#video-title', title: 看批改器演示, titleEn: Watch the demo}
+    - {href: /blog/ai-feedback/, title: 阅读核验笔记, titleEn: Read the note}
+- id: knot
+  label: 空间曲线
+  labelEn: 3D curves
+  question: 三叶结转过来，哪段线在前面？
+  questionEn: Which strand is in front?
+  lead: 拖动网格，把三叶结转到侧面。用图下方的箭头切换环面和八字结，比较它们的轮廓和交叉位置。
+  leadEn: Drag the mesh to view the trefoil from the side. Use the arrows below to compare a torus and a figure-eight knot.
+  insight: 同一个屏幕坐标可以对应不同深度。每次转动，程序都会把曲面分成的小面片重新排序，先画远处，再画近处。
+  insightEn: A screen position can correspond to several depths. Each rotation sorts the mesh faces from back to front before drawing.
+  links:
+    - {href: /blog/trefoil/, title: 参数方程和绘制过程, titleEn: Equations and rendering}
+    - {href: /projects/homepage/, title: 关于这个网站, titleEn: Site project}

@@ -4,19 +4,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 · 卢禹泽 · Lu Yuze</title>
-  <meta name="description" content="我喜欢用代码画几何图形，也在探索 AI 如何帮助学习。这里记录我的技术笔记和项目实践。">
+  <title data-en="404 · Lu Yuze">404 · 卢禹泽 · Lu Yuze</title>
+  <meta name="description" content="我是 2026 级本科生。高中时研究几何体的构型空间，现在学习编程，也独立开发了一个 AI 作业批改器。">
+  <meta name="author" content="卢禹泽">
+  <meta name="robots" content="noindex">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="卢禹泽的博客">
   <link rel="icon" href="/assets/cat.svg">
   <script>try{document.documentElement.classList.toggle("dark",localStorage.getItem("yuze-theme")==="dark")}catch{}</script>
 
-  <link rel="stylesheet" href="/assets/site.css">
-  <script defer src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=511433d75485">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=27a1a11e3179">
+
+  <script defer src="/assets/site.js?v=1096e18ab374"></script>
 </head>
 <body id="top">
+<a class="skip" href="#main"><span data-en="Skip to content">跳到正文</span></a>
 <header class="header">
   <div class="wrap bar">
     <a href="/" class="logo"><img src="/assets/cat.svg" width="38" height="35" alt="">Lu Yuze</a>
-    <nav id="nav" aria-label="主导航"><a href="/" ><span data-en="Home">首页</span></a><a href="/blog/" ><span data-en="Blog">博客</span></a><a href="/projects/" ><span data-en="Projects">项目</span></a><a href="/about/" ><span data-en="About">关于我</span></a></nav>
+    <nav id="nav" aria-label="主导航"><a href="/" ><span data-en="Home">首页</span></a><a href="/experience/" ><span data-en="Journey">经历</span></a><a href="/honors/" ><span data-en="Honors">荣誉</span></a><a href="/projects/" ><span data-en="Projects">项目</span></a><a href="/lab/" ><span data-en="Lab">实验室</span></a><a href="/blog/" ><span data-en="Blog">博客</span></a><a href="/about/" ><span data-en="About">关于我</span></a><a class="mobile-cv" href="/resume/" ><span data-en="Résumé">简历</span></a></nav>
     <div class="tools">
       <button class="find" id="find" aria-label="搜索" title="搜索"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><kbd>⌘ K</kbd></button>
       <button class="plain" id="language" aria-label="Switch to English">EN</button>
@@ -25,14 +31,36 @@
     </div>
   </div>
 </header>
-<main><div class="wrap page"><h1>404</h1><p>没有找到这个页面。</p><a class="btn primary" href="/">回到首页</a></div></main>
-<footer class="wrap"><small>© 2026 Lu Yuze</small><a class="more" href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></footer>
-<dialog id="search" aria-label="站内搜索">
+<main id="main"><div class="wrap page lost"><h1>404</h1>
+  <p><span data-en="Page not found.">没有找到这个页面。</span></p>
+  <div class="actions"><a class="btn primary" href="/"><span data-en="Home">回到首页</span></a>
+    <a href="/projects/"><span data-en="Projects">查看项目</span></a><a href="/blog/"><span data-en="Blog">浏览笔记</span></a></div>
+</div></main>
+<footer class="wrap">
+  <small>© 2026 Lu Yuze</small>
+  <div class="foot-links">
+    <a href="/resume/"><span data-en="Résumé">简历</span></a>
+    <a href="/about/#contact"><span data-en="Contact">联系我</span></a>
+    <a href="https://github.com/luyuze07-ship-it" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="/feed.xml"><svg class="icon rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS</a>
+  </div>
+  <a class="more" href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</footer>
+<dialog id="search" data-index="/assets/search.json?v=add24336c5e7" aria-label="站内搜索">
   <div class="query"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><input id="query" type="search" placeholder="搜索文章、项目和标签…" aria-label="搜索内容" autocomplete="off" autofocus>
     <button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
   </div>
   <div id="results" aria-live="polite"></div>
 </dialog>
-<dialog id="photo" aria-label="查看大图"><button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></dialog>
+<dialog id="photo" aria-label="查看大图">
+  <div class="photo-bar">
+    <button class="plain back" data-photo-step="-1" aria-label="上一张"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <span id="photo-counter"></span>
+    <button class="plain" data-photo-step="1" aria-label="下一张"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="photo-frame"></div><p id="photo-caption" aria-live="polite"></p>
+</dialog>
+<span id="notice" role="status"></span>
 </body>
 </html>

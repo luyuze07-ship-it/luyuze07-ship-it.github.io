@@ -4,19 +4,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Java 扫雷 · 卢禹泽 · Lu Yuze</title>
-  <meta name="description" content="用递归和鼠标事件实现翻格与标记">
+  <title data-en="Minesweeper in Java · Lu Yuze">Java 扫雷 · 卢禹泽 · Lu Yuze</title>
+  <meta name="description" content="用鼠标事件驱动翻格和标记，借助递归展开空白区域，避免重复访问。">
+  <meta name="author" content="卢禹泽">
+  <link rel="canonical" href="https://luyuze07-ship-it.github.io/projects/mines/">
+  <meta property="og:title" content="Java 扫雷 · 卢禹泽 · Lu Yuze">
+  <meta property="og:description" content="用鼠标事件驱动翻格和标记，借助递归展开空白区域，避免重复访问。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luyuze07-ship-it.github.io/projects/mines/">
+  <meta property="og:image" content="https://luyuze07-ship-it.github.io/assets/img/campus.webp">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="卢禹泽的博客">
   <link rel="icon" href="/assets/cat.svg">
   <script>try{document.documentElement.classList.toggle("dark",localStorage.getItem("yuze-theme")==="dark")}catch{}</script>
 
-  <link rel="stylesheet" href="/assets/site.css">
-  <script defer src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=511433d75485">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=27a1a11e3179">
+
+  <script defer src="/assets/site.js?v=1096e18ab374"></script>
 </head>
 <body id="top">
+<a class="skip" href="#main"><span data-en="Skip to content">跳到正文</span></a>
 <header class="header">
   <div class="wrap bar">
     <a href="/" class="logo"><img src="/assets/cat.svg" width="38" height="35" alt="">Lu Yuze</a>
-    <nav id="nav" aria-label="主导航"><a href="/" ><span data-en="Home">首页</span></a><a href="/blog/" ><span data-en="Blog">博客</span></a><a href="/projects/" aria-current="page"><span data-en="Projects">项目</span></a><a href="/about/" ><span data-en="About">关于我</span></a></nav>
+    <nav id="nav" aria-label="主导航"><a href="/" ><span data-en="Home">首页</span></a><a href="/experience/" ><span data-en="Journey">经历</span></a><a href="/honors/" ><span data-en="Honors">荣誉</span></a><a href="/projects/" aria-current="page"><span data-en="Projects">项目</span></a><a href="/lab/" ><span data-en="Lab">实验室</span></a><a href="/blog/" ><span data-en="Blog">博客</span></a><a href="/about/" ><span data-en="About">关于我</span></a><a class="mobile-cv" href="/resume/" ><span data-en="Résumé">简历</span></a></nav>
     <div class="tools">
       <button class="find" id="find" aria-label="搜索" title="搜索"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><kbd>⌘ K</kbd></button>
       <button class="plain" id="language" aria-label="Switch to English">EN</button>
@@ -25,38 +36,76 @@
     </div>
   </div>
 </header>
-<main><div class="wrap page reader">
+<main id="main"><div class="wrap page reader">
+
     <article>
-      <a class="more back" href="/projects/"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg> <span data-en="All projects">全部项目</span></a>
+      <div class="reader-tools"><a class="more back" href="/projects/"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg> <span data-en="All projects">全部项目</span></a>
+        <button class="more share" hidden><svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg> <span data-en="Copy link">分享链接</span></button>
+      </div>
       <h1><span data-en="Minesweeper in Java">Java 扫雷</span></h1>
       <div class="actions">
+        <span class="role"><span data-en="Programming">编程实践</span></span>
+
+        <a href="/lab/?demo=recursion" class="btn primary"><span data-en="Try it">动手试试</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
 
 
         <a class="more" href="/blog/flood-fill/"><span data-en="Read post">阅读笔记</span><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
       </div>
-      <img class="project-illustration" src="/assets/img/mines.svg" alt="Java 扫雷">
+      <img class="project-illustration" src="/assets/img/mines.svg" alt="Java 扫雷" data-alt-en="Minesweeper in Java">
       <div class="prose" lang="zh-CN"><p>点开一个空白格，为什么旁边一大片格子会跟着翻开？我用 Java 的二维数组记录棋盘和格子状态，再用递归检查周围八个方向。</p>
 <h2 id="part-1">鼠标和棋盘状态</h2>
 <p>每次先记录已经翻开的格子，避免走回头路。右键标记的格子也会被跳过。遇到数字时，当前格会显示数字，展开到这里就停下了。</p>
+<h2 id="part-2">怎样检查递归边界</h2>
+<p>取一个九宫格，把右上角设为障碍。从左下角展开，应该访问其余八格。接着标记中心格，从同一个位置出发，应该只访问七格。最后单独点开数字格，这次只会访问它自己。</p>
+<p>在<a href="/lab/?demo=recursion">递归演示</a>里可以按这三种情况一步步运行。格子角上的小数字记录访问顺序，中央的大数字表示这个格子的值。</p>
+</div>
+      <div class="prose" lang="en" hidden><p>Why does a single click sometimes reveal a whole patch of cells? I used two-dimensional arrays in Java to keep track of the board, then used recursion to check the eight neighbors of each empty cell.</p>
+<h2 data-part="part-1">Mouse events and board state</h2>
+<p>The program marks a cell as open before visiting its neighbors, so it can skip cells it has already seen. It also skips cells the player has flagged with a right click. When it reaches a numbered cell, it reveals the number and stops that branch of the search.</p>
+<h2 data-part="part-2">Three boundary tests</h2>
+<p>Start with a three-by-three grid and block the top right cell. Starting from the bottom left should visit all eight remaining cells. Flag the center and start from the same corner to visit seven. Finally, click a numbered cell on its own. It should be the only cell that opens.</p>
+<p>You can run all three cases in the <a href="/lab/?demo=recursion">recursion demo</a>. The small number in a corner marks the order of the visit. The large number in the middle is the cell’s value.</p>
 </div>
 
 
+      <div class="related">
+        <a href="/lab/?demo=recursion"><svg class="pixel pixel-lab" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1c1d2b" d="M7 1h10v2h-1v7h2v2h2v3h2v6h-2v2H4v-2H2v-6h2v-3h2v-2h2V3H7z"/><path fill="#fff" d="M10 3h4v8h2v3H8v-3h2z"/><path fill="#5ddbbe" d="M6 14h12v2h2v5H4v-5h2z"/><path fill="#fff" d="M7 16h2v2H7zm6 2h2v2h-2z"/><path fill="#208f87" d="M10 10h2v2h-2z"/></svg><span><span data-en="Experiment">互动实验</span> · <span data-en="Recursion">递归展开</span></span><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+
+      </div>
       <a class="next-item" href="/projects/homepage/"><small><span data-en="Next project">下一个项目</span></small>
         <strong><span data-en="My pixel desk">我的像素书桌</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></strong></a>
     </article>
     <aside><div class="index">
-      <h2><span data-en="On this page">本页目录</span></h2><a href="#part-1">鼠标和棋盘状态</a>
+      <h2><span data-en="On this page">本页目录</span></h2><a href="#part-1"><span data-en="Mouse events and board state">鼠标和棋盘状态</span></a><a href="#part-2"><span data-en="Three boundary tests">怎样检查递归边界</span></a>
 
-      <div class="tags"><a href="/projects/?tag=Java">Java</a><a href="/projects/?tag=Swing">Swing</a><a href="/projects/?tag=%E9%80%92%E5%BD%92">递归</a></div>
+      <div class="tags"><a href="/projects/?tag=Java">Java</a><a href="/projects/?tag=Swing">Swing</a><a href="/projects/?tag=%E9%80%92%E5%BD%92"><span data-en="Recursion">递归</span></a></div>
     </div></aside>
   </div></main>
-<footer class="wrap"><small>© 2026 Lu Yuze</small><a class="more" href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></footer>
-<dialog id="search" aria-label="站内搜索">
+<footer class="wrap">
+  <small>© 2026 Lu Yuze</small>
+  <div class="foot-links">
+    <a href="/resume/"><span data-en="Résumé">简历</span></a>
+    <a href="/about/#contact"><span data-en="Contact">联系我</span></a>
+    <a href="https://github.com/luyuze07-ship-it" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="/feed.xml"><svg class="icon rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS</a>
+  </div>
+  <a class="more" href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</footer>
+<dialog id="search" data-index="/assets/search.json?v=add24336c5e7" aria-label="站内搜索">
   <div class="query"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><input id="query" type="search" placeholder="搜索文章、项目和标签…" aria-label="搜索内容" autocomplete="off" autofocus>
     <button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
   </div>
   <div id="results" aria-live="polite"></div>
 </dialog>
-<dialog id="photo" aria-label="查看大图"><button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></dialog>
+<dialog id="photo" aria-label="查看大图">
+  <div class="photo-bar">
+    <button class="plain back" data-photo-step="-1" aria-label="上一张"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <span id="photo-counter"></span>
+    <button class="plain" data-photo-step="1" aria-label="下一张"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="photo-frame"></div><p id="photo-caption" aria-live="polite"></p>
+</dialog>
+<span id="notice" role="status"></span>
 </body>
 </html>

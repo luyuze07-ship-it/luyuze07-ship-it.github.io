@@ -1,0 +1,162 @@
+# 从上到下展示。证书通过 content/honors.yml 的 event 字段关联。
+- id: huiwen
+  period: 高中阶段
+  periodEn: High school
+  type: 教育
+  typeEn: Education
+  title: 北京汇文中学
+  titleEn: Beijing Huiwen Middle School
+  text: 做几何题时，我总想知道，题目里的条件一条也不改，图还能画成什么样？这个问题把我从解一道题带到了研究一组图形。
+  textEn: In geometry class I kept wondering how many other diagrams would satisfy the same conditions. One problem turned into a study of entire families of shapes.
+  resume: 教育经历
+  links:
+    - { href: /projects/geometry/, title: 研究缘起, titleEn: The project }
+- id: writing
+  period: "2024.01"
+  type: 写作
+  typeEn: Writing
+  title: 第十七届全国中学生创新作文大赛
+  titleEn: 17th National Creative Writing Competition for Secondary Students
+  distinction: 优胜奖
+  distinctionEn: Merit award
+  text: 获北京汇文中学颁发的创新作文大赛荣誉证书。
+  textEn: Beijing Huiwen Middle School issued my certificate of honor for creative writing.
+- id: math-2024
+  period: "2024.10"
+  type: 数学竞赛
+  typeEn: Mathematics
+  title: 全国中学生数学奥林匹克竞赛（预赛）
+  titleEn: National High School Mathematics Olympiad · Preliminary round
+  distinction: 北京赛区三等奖
+  distinctionEn: Third prize · Beijing division
+- id: yingcai
+  period: "2024.12"
+  type: 研学
+  typeEn: Training
+  title: 中学生英才计划 · 首都师范大学
+  titleEn: Science Talent Program · Capital Normal University
+  text: 入选 2024 年中学生英才计划，在首都师范大学完成数学学科的一年期培养。我学习了高等数学和拓扑学基础，围绕构型空间开展研究并完成一篇论文。
+  textEn: Selected for the 2024 Science Talent Program, I completed a year of mathematics training at Capital Normal University. I studied calculus and introductory topology and wrote a research paper on configuration spaces.
+  resume: 研学
+  note: 完成数学学科一年期培养，学习高等数学和拓扑学基础，围绕构型空间完成一篇研究论文。
+  noteEn: Completed a year of training in calculus and introductory topology and wrote a research paper on configuration spaces.
+  icon: blog
+  highlight: 中学生英才计划
+  highlightEn: Science Talent Program
+  caption: 首都师范大学 · 数学学科
+  captionEn: Mathematics at Capital Normal University
+- id: assessment
+  period: "2024.12"
+  type: 研学
+  typeEn: Training
+  title: 第十五届高中数学创新学习能力水平检测活动
+  titleEn: 15th High School Mathematics Innovative Learning Assessment
+  text: 在高三年级组初检（一试）中获得 M-A（A）成绩证书。
+  textEn: Received the M-A (A) certificate in the first round of the grade 12 assessment.
+- id: dongcheng
+  period: "2025.02"
+  type: 科技创新
+  typeEn: Science
+  title: 2024 年东城区青少年科技创新大赛
+  titleEn: 2024 Dongcheng District Youth Science and Technology Competition
+  distinction: 论文类一等奖
+  distinctionEn: First prize · Research paper
+  text: 东城区学生科技节的这份证书于 2025 年 2 月颁发。
+  textEn: The certificate for this 2024 event was issued in February 2025.
+  resume: 研学
+  cvTitle: 东城区青少年科技创新大赛（论文类）一等奖
+  cvTitleEn: Dongcheng District Youth Science Competition · First prize, paper
+- id: configurations
+  period: "2025.03"
+  type: 科技创新
+  typeEn: Science
+  title: 一些简单几何体的构型空间
+  titleEn: Configuration spaces of simple solids
+  icon: award
+  note: 《一些简单几何体的构型空间》研究在给定条件下，图形可以如何变化，以及哪些几何关系保持不变。
+  noteEn: Studied configuration spaces of simple solids, examining which geometric relationships persist under fixed constraints.
+  text: 我把满足同一组条件的图形放在一起，观察一个点改变位置时，哪些关系始终成立，又有哪些位置会让原来的图形消失。
+  textEn: I grouped diagrams with the same constraints, then studied which relationships survived when a point moved and when the construction broke down.
+  distinction: 第44届北京青少年科技创新大赛 · 青少年科技创新成果竞赛一等奖
+  distinctionEn: First prize · 44th Beijing Youth Science Creation Competition
+  resume: 研学
+  cvTitle: 第44届北京青少年科技创新大赛一等奖
+  cvTitleEn: 44th Beijing Youth Science Creation Competition · First prize
+  highlight: 北京青创一等奖
+  highlightEn: First prize in Beijing
+  caption: 几何体的构型空间研究
+  captionEn: Configuration spaces in geometry
+  links:
+    - { href: /projects/geometry/, title: 研究介绍, titleEn: Research overview }
+    - { href: '/lab/?demo=triangle', title: 体验几何实验, titleEn: Try a geometry demo }
+- id: math-league
+  period: "2025.10"
+  type: 数学竞赛
+  typeEn: Mathematics
+  title: 全国中学生数学奥林匹克竞赛（预赛）
+  titleEn: National High School Mathematics Olympiad · Preliminary round
+  text: 继 2024 年后，第二次在这项比赛中获得北京赛区三等奖。
+  textEn: This was my second third prize in the Beijing preliminary round, following my result in 2024.
+  distinction: 北京赛区三等奖
+  distinctionEn: Third prize · Beijing division
+  resume: 研学
+  cvCertificates: [math-2024, math-2025]
+  cvTitle: 全国中学生数学奥林匹克竞赛（预赛）北京赛区三等奖
+  cvTitleEn: National High School Math Olympiad · Third prize, Beijing preliminaries
+  highlight: 数学奥赛预赛
+  highlightEn: Math Olympiad
+  caption: 两次获北京赛区三等奖
+  captionEn: Third prize twice in the Beijing preliminary round
+  icon: star
+- id: uibe
+  period: 2026 级
+  periodEn: Entered 2026
+  type: 教育
+  typeEn: Education
+  title: 对外经济贸易大学
+  titleEn: University of International Business and Economics
+  note: 数据科学与大数据技术 · 本科在读
+  noteEn: Undergraduate in Data Science and Big Data Technology
+  text: 本科就读于数据科学与大数据技术专业。我开始学习 C++ 和 Java，用二维数组记录状态，用递归让相邻的空白格依次展开。
+  textEn: I study Data Science and Big Data Technology. While learning C++ and Java, I used arrays to record the state of a grid and recursion to open connected cells.
+  resume: 教育经历
+  links:
+    - { href: /projects/mines/, title: Java 扫雷, titleEn: Java project }
+    - { href: '/lab/?demo=recursion', title: 逐步跟踪递归, titleEn: Follow recursion }
+- id: site
+  period: "2026.12.12"
+  type: 项目
+  typeEn: Project
+  title: 像素书桌上线
+  titleEn: My pixel desk went live
+  text: 把散落的笔记整理成一个可以随时更新的网站。读到三叶结的参数方程时，可以直接把画面转到侧面，检查两段线的前后关系。
+  textEn: I collected my notes in a website where a reader can rotate the trefoil next to the equations and check which strand passes in front.
+  links:
+    - { href: /projects/homepage/, title: 网站是怎样搭起来的, titleEn: How the site works }
+    - { href: /blog/trefoil/, title: 三叶结笔记, titleEn: Trefoil note }
+- id: grader
+  period: "2026.12.13"
+  type: 项目
+  typeEn: Project
+  title: 公开 AI 智能作业批改器演示
+  titleEn: Shared the AI homework grader demo
+  text: 和别人讨论选题后，我在校内智能体平台上独立完成了批改器。演示里，我用两次高数作业提交展示评分细则如何影响批改报告，又用英语练习演示学生如何找到错因。
+  textEn: After discussing the topic with others, I built the grader independently on my university’s AI agent platform. The demo follows two calculus submissions and shows how a student can use feedback on an English grammar exercise.
+  highlight: AI 作业批改
+  highlightEn: AI for learning
+  caption: 校内智能体平台 · 独立开发
+  captionEn: A solo project on UIBE’s agent platform
+  links:
+    - { href: '/projects/grader/#video-title', title: 观看演示, titleEn: Watch demo }
+    - { href: /blog/ai-feedback/, title: 如何核对反馈, titleEn: Checking feedback }
+- id: trust
+  period: 现在
+  periodEn: Now
+  type: 研究兴趣
+  typeEn: Interests
+  title: 人在什么时候会核对 AI 的回答？
+  titleEn: When do people check an AI answer?
+  text: 我想了解，面对一段看起来很有道理的回答，人们会在什么情况下点开原文核对资料。一个更小的问题是，当批改意见说你写错了，怎样发现其实是识别时漏了一对括号？
+  textEn: I am interested in when people check the source behind a convincing AI answer. A smaller question is how to spot a pair of missing parentheses when a grader claims the student made a mistake.
+  links:
+    - { href: '/lab/?demo=feedback', title: 核对一道题, titleEn: Check an example }

@@ -4,19 +4,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>三叶结交叉处，哪段线在上面？ · 卢禹泽 · Lu Yuze</title>
+  <title data-en="Which strand of the trefoil goes over? · Lu Yuze">三叶结交叉处，哪段线在上面？ · 卢禹泽 · Lu Yuze</title>
   <meta name="description" content="从一个有两个高度的交点出发，看看参数方程里的第三个坐标，怎样决定画布上的遮挡关系。">
+  <meta name="author" content="卢禹泽">
+  <link rel="canonical" href="https://luyuze07-ship-it.github.io/blog/trefoil/">
+  <meta property="og:title" content="三叶结交叉处，哪段线在上面？ · 卢禹泽 · Lu Yuze">
+  <meta property="og:description" content="从一个有两个高度的交点出发，看看参数方程里的第三个坐标，怎样决定画布上的遮挡关系。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://luyuze07-ship-it.github.io/blog/trefoil/">
+  <meta property="og:image" content="https://luyuze07-ship-it.github.io/assets/img/trefoil.webp">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="卢禹泽的博客">
   <link rel="icon" href="/assets/cat.svg">
   <script>try{document.documentElement.classList.toggle("dark",localStorage.getItem("yuze-theme")==="dark")}catch{}</script>
   <link rel="stylesheet" href="/assets/katex/katex.min.css">
-  <link rel="stylesheet" href="/assets/site.css">
-  <script defer src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=511433d75485">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=27a1a11e3179">
+
+  <script defer src="/assets/site.js?v=1096e18ab374"></script>
 </head>
 <body id="top">
+<a class="skip" href="#main"><span data-en="Skip to content">跳到正文</span></a>
 <header class="header">
   <div class="wrap bar">
     <a href="/" class="logo"><img src="/assets/cat.svg" width="38" height="35" alt="">Lu Yuze</a>
-    <nav id="nav" aria-label="主导航"><a href="/" ><span data-en="Home">首页</span></a><a href="/blog/" aria-current="page"><span data-en="Blog">博客</span></a><a href="/projects/" ><span data-en="Projects">项目</span></a><a href="/about/" ><span data-en="About">关于我</span></a></nav>
+    <nav id="nav" aria-label="主导航"><a href="/" ><span data-en="Home">首页</span></a><a href="/experience/" ><span data-en="Journey">经历</span></a><a href="/honors/" ><span data-en="Honors">荣誉</span></a><a href="/projects/" ><span data-en="Projects">项目</span></a><a href="/lab/" ><span data-en="Lab">实验室</span></a><a href="/blog/" aria-current="page"><span data-en="Blog">博客</span></a><a href="/about/" ><span data-en="About">关于我</span></a><a class="mobile-cv" href="/resume/" ><span data-en="Résumé">简历</span></a></nav>
     <div class="tools">
       <button class="find" id="find" aria-label="搜索" title="搜索"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><kbd>⌘ K</kbd></button>
       <button class="plain" id="language" aria-label="Switch to English">EN</button>
@@ -25,11 +36,14 @@
     </div>
   </div>
 </header>
-<main><div class="wrap page reader">
+<main id="main"><div class="wrap page reader">
+    <progress class="read-progress" aria-label="阅读进度" max="1" value="0"></progress>
     <article>
-      <a class="more back" href="/blog/"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg> <span data-en="All posts">全部文章</span></a>
-      <h1>三叶结交叉处，哪段线在上面？</h1>
-      <div class="meta"><span class="topic">数学可视化</span>
+      <div class="reader-tools"><a class="more back" href="/blog/"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg> <span data-en="All posts">全部文章</span></a>
+        <button class="more share" hidden><svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg> <span data-en="Copy link">分享链接</span></button>
+      </div>
+      <h1><span data-en="Which strand of the trefoil goes over?">三叶结交叉处，哪段线在上面？</span></h1>
+      <div class="meta"><span class="topic"><span data-en="Math visualization">数学可视化</span></span>
   <time datetime="2026-12-12"><svg class="icon calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>2026.12.12</time>
   <span data-en="4 min read">4 分钟阅读</span></div>
 
@@ -101,6 +115,74 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <p>试着把排序里的减法倒过来，观察正中偏上的交点。原本被压住的那段线会翻到上面，尽管每个点在屏幕上的坐标都没变。</p>
 <p>在下方的交互演示里，还可以拖动图形。转动时，先旋转三维坐标，再用旋转后的深度重新排序。为了画出绳子的粗细，程序沿中心线排了一圈圈小圆，连接相邻的圆得到许多小四边形。此时要排序的就换成了这些小面片。遇到面片互相穿插时，平均深度只能给出近似的先后顺序，这也是这种画法的局限。</p>
 </div>
+      <div class="prose" lang="en" hidden><p>Tie an overhand knot in a piece of string, join its ends and lay it on a table. From above, you can see three crossings. Trace the string with a black pen of constant width and each crossing becomes a solid X. How can a drawing tell us which strand goes over the other?</p>
+<h2 data-part="part-1">Find a crossing we can check</h2>
+<p>These equations describe the trefoil below. As <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> runs from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span></span></span></span>, we travel once around the centerline of the string.</p>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>sin</mi><mo>⁡</mo><mi>t</mi><mo>+</mo><mn>2</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>t</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>cos</mi><mo>⁡</mo><mi>t</mi><mo>−</mo><mn>2</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>t</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>z</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mo>−</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>3</mn><mi>t</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+x &amp;= \sin t + 2\sin(2t) \\
+y &amp;= \cos t - 2\cos(2t) \\
+z &amp;= -\sin(3t)
+\end{aligned}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:4.2em;vertical-align:-1.85em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.35em;"><span style="top:-4.51em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">x</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span><span style="top:-1.51em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.85em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.35em;"><span style="top:-4.51em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">sin</span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span><span style="top:-1.51em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">−</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">sin</span><span class="mopen">(</span><span class="mord">3</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.85em;"><span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p>Look down the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> axis from the positive side. Expanding the first equation gives <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>sin</mi><mo>⁡</mo><mi>t</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>4</mn><mi>cos</mi><mo>⁡</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x=\sin t(1+4\cos t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span>. Two values of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> in one trip satisfy <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>cos</mi><mo>⁡</mo><mi>t</mi><mo>=</mo><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\cos t=-1/4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord">1/4</span></span></span></span>, so both give <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>. Substitution into the second equation gives <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">y=3/2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">3/2</span></span></span></span> in both cases.</p>
+<p>These points land on the same pixel, but their heights are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msqrt><mn>15</mn></msqrt><mi mathvariant="normal">/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">3\sqrt{15}/16</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1572em;vertical-align:-0.25em;"></span><span class="mord">3</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">15</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mord">/16</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>3</mn><msqrt><mn>15</mn></msqrt><mi mathvariant="normal">/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">-3\sqrt{15}/16</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1572em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord">3</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">15</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mord">/16</span></span></span></span>. That gives us a pair of numbers we can use to check the drawing order.</p>
+<h2 data-part="part-2">Cut the string into short segments</h2>
+<p>This simplified version uses a white canvas measuring 600 by 600 pixels. Each segment takes its approximate depth from its midpoint. Draw from back to front. Just before drawing a black segment, lay down a slightly wider white line to cover the strand beneath it.</p>
+<pre><code class="language-js"><span class="hljs-keyword">const</span> ctx = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;canvas&quot;</span>).<span class="hljs-title function_">getContext</span>(<span class="hljs-string">&quot;2d&quot;</span>);
+<span class="hljs-keyword">const</span> { sin, cos, <span class="hljs-variable constant_">PI</span> } = <span class="hljs-title class_">Math</span>;
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">point</span> = t =&gt; ({
+  <span class="hljs-attr">x</span>: <span class="hljs-number">300</span> + <span class="hljs-number">85</span> * (<span class="hljs-title function_">sin</span>(t) + <span class="hljs-number">2</span> * <span class="hljs-title function_">sin</span>(<span class="hljs-number">2</span> * t)),
+  <span class="hljs-attr">y</span>: <span class="hljs-number">300</span> - <span class="hljs-number">85</span> * (<span class="hljs-title function_">cos</span>(t) - <span class="hljs-number">2</span> * <span class="hljs-title function_">cos</span>(<span class="hljs-number">2</span> * t)),
+  <span class="hljs-attr">z</span>: -<span class="hljs-title function_">sin</span>(<span class="hljs-number">3</span> * t)
+});
+
+<span class="hljs-keyword">const</span> step = <span class="hljs-number">2</span> * <span class="hljs-variable constant_">PI</span> / <span class="hljs-number">360</span>;
+<span class="hljs-keyword">const</span> pieces = <span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>({ <span class="hljs-attr">length</span>: <span class="hljs-number">360</span> }, <span class="hljs-function">(<span class="hljs-params">_, i</span>) =&gt;</span> ({
+  <span class="hljs-attr">a</span>: <span class="hljs-title function_">point</span>(i * step),
+  <span class="hljs-attr">b</span>: <span class="hljs-title function_">point</span>((i + <span class="hljs-number">1</span>) * step),
+  <span class="hljs-attr">depth</span>: <span class="hljs-title function_">point</span>((i + <span class="hljs-number">0.5</span>) * step).<span class="hljs-property">z</span>
+}));
+
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> { a, b } <span class="hljs-keyword">of</span> pieces.<span class="hljs-title function_">sort</span>(<span class="hljs-function">(<span class="hljs-params">p, q</span>) =&gt;</span> p.<span class="hljs-property">depth</span> - q.<span class="hljs-property">depth</span>)) {
+  ctx.<span class="hljs-title function_">beginPath</span>();
+  ctx.<span class="hljs-title function_">moveTo</span>(a.<span class="hljs-property">x</span>, a.<span class="hljs-property">y</span>);
+  ctx.<span class="hljs-title function_">lineTo</span>(b.<span class="hljs-property">x</span>, b.<span class="hljs-property">y</span>);
+  ctx.<span class="hljs-property">lineCap</span> = <span class="hljs-string">&quot;butt&quot;</span>;
+  ctx.<span class="hljs-property">lineWidth</span> = <span class="hljs-number">11</span>;
+  ctx.<span class="hljs-property">strokeStyle</span> = <span class="hljs-string">&quot;white&quot;</span>;
+  ctx.<span class="hljs-title function_">stroke</span>();
+  ctx.<span class="hljs-property">lineCap</span> = <span class="hljs-string">&quot;round&quot;</span>;
+  ctx.<span class="hljs-property">lineWidth</span> = <span class="hljs-number">5</span>;
+  ctx.<span class="hljs-property">strokeStyle</span> = <span class="hljs-string">&quot;black&quot;</span>;
+  ctx.<span class="hljs-title function_">stroke</span>();
+}
+</code></pre>
+<h2 data-part="part-3">Recalculate after every rotation</h2>
+<p>Reverse the subtraction in the sort function and look at the crossing just above the center. The strand that used to pass underneath now comes out on top. None of the screen coordinates have changed.</p>
+<p>Drag the model below to see it from a different angle. The program rotates the 3D coordinates and sorts by the new depths. To give the string thickness, it places small circles along the centerline and connects neighboring circles with quadrilaterals. It then sorts those faces. When faces intersect, sorting by average depth gives only an approximate drawing order.</p>
+</div>
       <figure class="stage" id="demo">
     <canvas width="1120" height="840" tabindex="0" id="knot" aria-label="拖动或用方向键旋转图形"></canvas>
     <figcaption>
@@ -109,24 +191,46 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
       <button class="plain" id="next" aria-label="下一个图形"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
     </figcaption>
     <small><span data-en="Drag or use the arrow keys to rotate">拖动或用方向键旋转图形</span></small>
-  </figure><script src="/assets/knot.js" defer></script>
+  </figure><script src="/assets/knot.js?v=d8e74b061758" defer></script>
 
+      <div class="related">
+        <a href="/lab/?demo=knot"><svg class="pixel pixel-lab" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1c1d2b" d="M7 1h10v2h-1v7h2v2h2v3h2v6h-2v2H4v-2H2v-6h2v-3h2v-2h2V3H7z"/><path fill="#fff" d="M10 3h4v8h2v3H8v-3h2z"/><path fill="#5ddbbe" d="M6 14h12v2h2v5H4v-5h2z"/><path fill="#fff" d="M7 16h2v2H7zm6 2h2v2h-2z"/><path fill="#208f87" d="M10 10h2v2h-2z"/></svg><span><span data-en="Experiment">互动实验</span> · <span data-en="3D curves">空间曲线</span></span><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        <a href="/projects/homepage/"><svg class="pixel pixel-projects" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1c1d2b" d="M1 4h2V2h7v2h11v2h2v14h-2v2H3v-2H1z"/><path fill="#ed8f22" d="M3 4h6v2h12v3H3z"/><path fill="#fff" d="M5 7h14v3H5z"/><path fill="#ffd040" d="M3 10h18v10H3z"/><path fill="#fff1a0" d="M3 10h18v2H3z"/></svg><span><span data-en="Project">相关项目</span> · <span data-en="My pixel desk">我的像素书桌</span></span><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
       <a class="next-item" href="/blog/flood-fill/"><small><span data-en="Next post">下一篇</span></small>
-        <strong>Java 扫雷如何递归翻开一片？ <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></strong></a>
+        <strong><span data-en="How recursion opens a patch of cells in Java">Java 扫雷如何递归翻开一片？</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></strong></a>
     </article>
     <aside><div class="index">
-      <h2><span data-en="On this page">本页目录</span></h2><a href="#part-1">先找一个能验算的交点</a><a href="#part-2">把绳子切成短线段</a><a href="#part-3">转动以后，再算一次</a>
+      <h2><span data-en="On this page">本页目录</span></h2><a href="#part-1"><span data-en="Find a crossing we can check">先找一个能验算的交点</span></a><a href="#part-2"><span data-en="Cut the string into short segments">把绳子切成短线段</span></a><a href="#part-3"><span data-en="Recalculate after every rotation">转动以后，再算一次</span></a>
       <a href="#demo"><span data-en="Interactive demo">交互演示</span></a>
-      <div class="tags"><a href="/blog/?tag=%E6%95%B0%E5%AD%A6%E5%8F%AF%E8%A7%86%E5%8C%96">数学可视化</a><a href="/blog/?tag=Canvas">Canvas</a><a href="/blog/?tag=JavaScript">JavaScript</a></div>
+      <div class="tags"><a href="/blog/?tag=%E6%95%B0%E5%AD%A6%E5%8F%AF%E8%A7%86%E5%8C%96"><span data-en="Math visualization">数学可视化</span></a><a href="/blog/?tag=Canvas">Canvas</a><a href="/blog/?tag=JavaScript">JavaScript</a></div>
     </div></aside>
   </div></main>
-<footer class="wrap"><small>© 2026 Lu Yuze</small><a class="more" href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></footer>
-<dialog id="search" aria-label="站内搜索">
+<footer class="wrap">
+  <small>© 2026 Lu Yuze</small>
+  <div class="foot-links">
+    <a href="/resume/"><span data-en="Résumé">简历</span></a>
+    <a href="/about/#contact"><span data-en="Contact">联系我</span></a>
+    <a href="https://github.com/luyuze07-ship-it" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="/feed.xml"><svg class="icon rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS</a>
+  </div>
+  <a class="more" href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</footer>
+<dialog id="search" data-index="/assets/search.json?v=add24336c5e7" aria-label="站内搜索">
   <div class="query"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><input id="query" type="search" placeholder="搜索文章、项目和标签…" aria-label="搜索内容" autocomplete="off" autofocus>
     <button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
   </div>
   <div id="results" aria-live="polite"></div>
 </dialog>
-<dialog id="photo" aria-label="查看大图"><button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></dialog>
+<dialog id="photo" aria-label="查看大图">
+  <div class="photo-bar">
+    <button class="plain back" data-photo-step="-1" aria-label="上一张"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <span id="photo-counter"></span>
+    <button class="plain" data-photo-step="1" aria-label="下一张"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="photo-frame"></div><p id="photo-caption" aria-live="polite"></p>
+</dialog>
+<span id="notice" role="status"></span>
 </body>
 </html>

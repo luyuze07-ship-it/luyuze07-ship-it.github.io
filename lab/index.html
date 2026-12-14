@@ -1,0 +1,159 @@
+<!doctype html>
+<!-- Generated from content/ by npm run build -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Lab · Lu Yuze">互动实验室 · 卢禹泽 · Lu Yuze</title>
+  <meta name="description" content="动手探索几何构型、递归展开、作业识别和三维曲线。">
+  <meta name="author" content="卢禹泽">
+  <link rel="canonical" href="https://luyuze07-ship-it.github.io/lab/">
+  <meta property="og:title" content="互动实验室 · 卢禹泽 · Lu Yuze">
+  <meta property="og:description" content="动手探索几何构型、递归展开、作业识别和三维曲线。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luyuze07-ship-it.github.io/lab/">
+  <meta property="og:image" content="https://luyuze07-ship-it.github.io/assets/img/campus.webp">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="卢禹泽的博客">
+  <link rel="icon" href="/assets/cat.svg">
+  <script>try{document.documentElement.classList.toggle("dark",localStorage.getItem("yuze-theme")==="dark")}catch{}</script>
+
+  <link rel="stylesheet" href="/assets/site.css?v=511433d75485">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=27a1a11e3179">
+  <link rel="stylesheet" href="/assets/lab.css?v=f38c9ec6b8d4">
+  <script defer src="/assets/site.js?v=1096e18ab374"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span data-en="Skip to content">跳到正文</span></a>
+<header class="header">
+  <div class="wrap bar">
+    <a href="/" class="logo"><img src="/assets/cat.svg" width="38" height="35" alt="">Lu Yuze</a>
+    <nav id="nav" aria-label="主导航"><a href="/" ><span data-en="Home">首页</span></a><a href="/experience/" ><span data-en="Journey">经历</span></a><a href="/honors/" ><span data-en="Honors">荣誉</span></a><a href="/projects/" ><span data-en="Projects">项目</span></a><a href="/lab/" aria-current="page"><span data-en="Lab">实验室</span></a><a href="/blog/" ><span data-en="Blog">博客</span></a><a href="/about/" ><span data-en="About">关于我</span></a><a class="mobile-cv" href="/resume/" ><span data-en="Résumé">简历</span></a></nav>
+    <div class="tools">
+      <button class="find" id="find" aria-label="搜索" title="搜索"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><kbd>⌘ K</kbd></button>
+      <button class="plain" id="language" aria-label="Switch to English">EN</button>
+      <button class="plain" id="theme" aria-label="切换深色模式"><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+      <button class="plain" id="menu" aria-label="展开导航" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main"><div class="wrap page lab">
+    <h1><svg class="pixel pixel-lab" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1c1d2b" d="M7 1h10v2h-1v7h2v2h2v3h2v6h-2v2H4v-2H2v-6h2v-3h2v-2h2V3H7z"/><path fill="#fff" d="M10 3h4v8h2v3H8v-3h2z"/><path fill="#5ddbbe" d="M6 14h12v2h2v5H4v-5h2z"/><path fill="#fff" d="M7 16h2v2H7zm6 2h2v2h-2z"/><path fill="#208f87" d="M10 10h2v2h-2z"/></svg><span data-en="Lab">互动实验室</span></h1>
+    <div class="lab-options" role="group" aria-label="选择实验"><a href="/lab/?demo=triangle" data-choice="triangle"><span data-en="Triangles">等腰三角形</span></a><a href="/lab/?demo=recursion" data-choice="recursion"><span data-en="Recursion">递归展开</span></a><a href="/lab/?demo=feedback" data-choice="feedback"><span data-en="AI feedback">批改纠错</span></a><a href="/lab/?demo=knot" data-choice="knot"><span data-en="3D curves">空间曲线</span></a></div>
+    <noscript>请启用 JavaScript 操作下方的实验，或从文字链接阅读相关项目和笔记。</noscript>
+    <section class="experiment" data-lab="triangle">
+      <div class="lab-intro">
+        <h2><span data-en="How many triangles fit the same conditions?">一样的条件，能画出多少个三角形？</span></h2>
+        <p><span data-en="A and B are six units apart. Drag P from above the line to below it, keeping P equally far from A and B.">固定 A 和 B，相距 6 个单位。拖动 P，始终让它到两个端点的距离相等。试着把它从直线上方移到下方。</span></p>
+        <details><summary><span data-en="How it works">看看原理</span></summary><p><span data-en="Every possible P lies on the perpendicular bisector. Removing the midpoint leaves two separate rays. Any continuous path between them must pass through a degenerate triangle.">所有可选的 P 都在垂直平分线上。去掉中点，剩下两条分开的射线。想从一边连续走到另一边，就得经过三角形消失的那一刻。</span></p></details>
+        <div class="actions"><a class="more" href="/projects/geometry/" ><span data-en="Geometry project">几何研究</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+      <div class="bench shape-bench">
+    <svg viewBox="0 0 420 316" role="img" aria-label="PA = PB" id="triangle">
+      <defs><pattern id="mesh" width="32" height="32" x="18" y="30" patternUnits="userSpaceOnUse">
+        <path d="M0 32V0H32" fill="none" stroke="var(--rule)" stroke-width="1.15"/>
+      </pattern></defs>
+      <rect width="420" height="316" fill="url(#mesh)"/>
+      <path d="M18 158H402M210 8V308" stroke="currentColor" stroke-dasharray="4 4" opacity=".62"/>
+      <path id="polygon" d="M114 158L210 62L306 158Z" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/>
+      <path d="M210 146h12v12" stroke="currentColor" fill="none" id="right-angle"/>
+      <g stroke="currentColor" stroke-width="2" fill="#ff8054"><circle cx="114" cy="158" r="6"/><circle cx="306" cy="158" r="6"/></g>
+      <text x="84" y="165">A</text><text x="325" y="165">B</text>
+      <g id="moving-point" transform="translate(210 62)">
+        <circle r="19" fill="var(--accent)" opacity=".33"/>
+        <circle r="9" fill="var(--accent)" stroke="currentColor" stroke-width="2.5"/>
+        <text x="23" y="6">P</text>
+      </g>
+    </svg>
+    <div class="measures"><span>PA = PB = <b id="distance"></b></span><span><span data-en="Area">面积</span> = <b id="area"></b></span></div>
+    <div class="lab-control"><label for="height">h = <output id="value-h" for="height">3</output></label>
+      <input type="range" id="height" min="-4" max="4" step="0.1" value="3">
+      <button data-height="0"><span data-en="Midpoint">移到中点</span></button>
+      <button data-height="3"><span data-en="Reset">重置</span></button>
+    </div>
+    <p class="bench-note" id="position" aria-live="polite"></p>
+  </div>
+    </section><section class="experiment" data-lab="recursion">
+      <div class="lab-intro">
+        <h2><span data-en="How does one click spread across a grid?">点一下，为什么会展开一整片？</span></h2>
+        <p><span data-en="Pick a starting cell and follow the recursive calls. A zero visits eight neighbors, a one stops, and the top right cell is blocked.">从任意一个格子出发，逐步跟踪一次递归。0 会继续访问八个方向，1 会停下，右上角的障碍不能进入。</span></p>
+        <details><summary><span data-en="How it works">看看原理</span></summary><p><span data-en="Start at the bottom left to visit eight cells. Block the center to visit just seven. Starting on a one visits only that cell.">对照试一试。从左下角出发，能访问 8 格。标记中间一格后只剩 7 格。如果直接从数字 1 出发，就只会访问它自己。</span></p></details>
+        <div class="actions"><a class="more" href="/projects/mines/" ><span data-en="Java project">Java 项目</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a class="more" href="/blog/flood-fill/" ><span data-en="Read the code">查看递归代码</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+      <div class="bench steps-bench">
+    <div class="trace-grid"><button type="button" data-cell="0" ><span>0</span><small></small></button><button type="button" data-cell="1" ><span>1</span><small></small></button><button type="button" data-cell="2" disabled><span>×</span><small></small></button><button type="button" data-cell="3" ><span>0</span><small></small></button><button type="button" data-cell="4" ><span>1</span><small></small></button><button type="button" data-cell="5" ><span>1</span><small></small></button><button type="button" data-cell="6" ><span>0</span><small></small></button><button type="button" data-cell="7" ><span>0</span><small></small></button><button type="button" data-cell="8" ><span>0</span><small></small></button></div>
+    <label class="mark-cell"><input type="checkbox" id="flag"><span data-en="Skip the center cell">标记中心格，展开时跳过</span></label>
+    <div class="lab-control">
+      <button id="step-back"><span data-en="Back">上一步</span></button>
+      <button id="step-next"><span data-en="Step">下一步</span></button>
+      <button id="step-all"><span data-en="Run all">全部展开</span></button>
+      <button id="step-reset"><span data-en="Reset">重置</span></button>
+    </div>
+    <p class="bench-note" id="progress" aria-live="polite"></p>
+  </div>
+    </section><section class="experiment" data-lab="feedback">
+      <div class="lab-intro">
+        <h2><span data-en="Who made the mistake?">这道题，究竟是谁看错了？</span></h2>
+        <p><span data-en="In this example a grader flags a sign error in line two. Check the equation it read before accepting the feedback.">这是一份模拟作业。批改器说第二行的符号错了。先找出它看到的算式，再决定要不要采纳这条反馈。</span></p>
+        <details><summary><span data-en="How it works">看看原理</span></summary><p><span data-en="Substituting x = −1 into the original gives 3 on the left. Without the parentheses it gives −1. Verifying the input helps you assess the feedback.">把答案 x = −1 代回纸上的原式，左边等于 3。少了一对括号，左边就成了 −1。核对输入也能帮助判断一条反馈是否可信。</span></p></details>
+        <div class="actions"><a class="more" href="/projects/grader/#video-title" ><span data-en="Watch the demo">看批改器演示</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a class="more" href="/blog/ai-feedback/" ><span data-en="Read the note">阅读核验笔记</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+      <div class="bench review-bench">
+    <div class="worksheet">
+      <b><span data-en="Handwritten steps">纸上的解题步骤</span></b>
+      <ol><li>−(x − 2) = 3</li><li>−x + 2 = 3</li><li>−x = 1</li><li>x = −1</li></ol>
+    </div>
+    <div class="ocr-panel">
+      <b><span data-en="First line read by OCR">识别到的第一行</span></b>
+      <p id="equation">−x − 2 = 3</p>
+      <button id="compare"><span data-en="Compare parentheses">核对括号</span></button>
+    </div>
+    <p class="bench-note" id="ocr-result" aria-live="polite"></p>
+  </div>
+    </section><section class="experiment" data-lab="knot">
+      <div class="lab-intro">
+        <h2><span data-en="Which strand is in front?">三叶结转过来，哪段线在前面？</span></h2>
+        <p><span data-en="Drag the mesh to view the trefoil from the side. Use the arrows below to compare a torus and a figure-eight knot.">拖动网格，把三叶结转到侧面。用图下方的箭头切换环面和八字结，比较它们的轮廓和交叉位置。</span></p>
+        <details><summary><span data-en="How it works">看看原理</span></summary><p><span data-en="A screen position can correspond to several depths. Each rotation sorts the mesh faces from back to front before drawing.">同一个屏幕坐标可以对应不同深度。每次转动，程序都会把曲面分成的小面片重新排序，先画远处，再画近处。</span></p></details>
+        <div class="actions"><a class="more" href="/blog/trefoil/" ><span data-en="Equations and rendering">参数方程和绘制过程</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a class="more" href="/projects/homepage/" ><span data-en="Site project">关于这个网站</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+      <figure class="stage" id="demo">
+    <canvas width="1120" height="840" tabindex="0" id="knot" aria-label="拖动或用方向键旋转图形"></canvas>
+    <figcaption>
+      <button class="plain back" id="prev" aria-label="上一个图形"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+      <span id="caption" aria-live="polite"></span>
+      <button class="plain" id="next" aria-label="下一个图形"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    </figcaption>
+    <small><span data-en="Drag or use the arrow keys to rotate">拖动或用方向键旋转图形</span></small>
+  </figure><script src="/assets/knot.js?v=d8e74b061758" defer></script>
+    </section>
+    <button class="more next-experiment" hidden><span data-en="Next experiment">下一个实验</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <script defer src="/assets/lab.js?v=bd76ac66707e"></script>
+  </div></main>
+<footer class="wrap">
+  <small>© 2026 Lu Yuze</small>
+  <div class="foot-links">
+    <a href="/resume/"><span data-en="Résumé">简历</span></a>
+    <a href="/about/#contact"><span data-en="Contact">联系我</span></a>
+    <a href="https://github.com/luyuze07-ship-it" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="/feed.xml"><svg class="icon rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS</a>
+  </div>
+  <a class="more" href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</footer>
+<dialog id="search" data-index="/assets/search.json?v=add24336c5e7" aria-label="站内搜索">
+  <div class="query"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><input id="query" type="search" placeholder="搜索文章、项目和标签…" aria-label="搜索内容" autocomplete="off" autofocus>
+    <button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="photo" aria-label="查看大图">
+  <div class="photo-bar">
+    <button class="plain back" data-photo-step="-1" aria-label="上一张"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <span id="photo-counter"></span>
+    <button class="plain" data-photo-step="1" aria-label="下一张"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="photo-frame"></div><p id="photo-caption" aria-live="polite"></p>
+</dialog>
+<span id="notice" role="status"></span>
+</body>
+</html>

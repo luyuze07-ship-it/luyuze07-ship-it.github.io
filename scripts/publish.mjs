@@ -1,11 +1,12 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { checkPublicFiles } from './public-files.mjs';
 
 const root = realpathSync(fileURLToPath(new URL('../', import.meta.url)));
-const directories = ['content', 'scripts', 'assets', 'blog', 'projects', 'about', 'test'];
+const directories = ['content', 'scripts', 'assets', 'blog', 'projects', 'about', 'experience', 'honors', 'lab', 'resume', 'test'];
 const files = [
-  'index.html', '404.html', '.gitignore', '.nojekyll', 'README.md',
+  'index.html', '404.html', 'feed.xml', 'sitemap.xml', '.gitignore', '.nojekyll', 'README.md',
   'package.json', 'package-lock.json', '一键更新.command', '本地预览.command'
 ];
 
@@ -43,6 +44,7 @@ try {
   }
   checkStaged();
   run('npm', ['run', 'build'], '站点构建失败，请检查上面的错误并修正后再试。');
+  const { honors } = await import('./portfolio.mjs');
 
   // 整个目录被删掉时，也要提交其中已跟踪文件的删除记录。
   const paths = [...directories, ...files];
@@ -50,10 +52,14 @@ try {
   const targets = paths.filter(path =>
     existsSync(root + '/' + path) || tracked.some(file => file === path || file.startsWith(path + '/'))
   );
+  const incoming = git('ls-files', '-z', '--others', '--exclude-standard', '--', ...targets).split('\0').filter(Boolean);
+  checkPublicFiles(incoming, honors);
   if (targets.length) {
     run('git', ['add', '-A', '--', ...targets], '暂存站点文件失败，请检查上面的 Git 提示。');
   }
   if (checkStaged()) {
+    const changes = git('diff', '--cached', '--diff-filter=ACMRT', '--name-only', '-z').split('\0').filter(Boolean);
+    checkPublicFiles(changes, honors);
     run('git', ['commit', '-m', '更新个人主页、学习笔记和项目'],
       '提交失败。若 Git 缺少作者信息，请在本仓库配置 git config user.name "你的名字" 和 git config user.email "你的邮箱"。');
   } else {

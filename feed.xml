@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>卢禹泽的学习笔记</title>
+  <link>https://luyuze07-ship-it.github.io/blog/</link>
+  <atom:link href="https://luyuze07-ship-it.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <language>zh-CN</language>
+  <description>我是 2026 级本科生。高中时研究几何体的构型空间，现在学习编程，也独立开发了一个 AI 作业批改器。</description>
+  <item>
+    <title>三叶结交叉处，哪段线在上面？</title>
+    <description>从一个有两个高度的交点出发，看看参数方程里的第三个坐标，怎样决定画布上的遮挡关系。</description>
+    <link>https://luyuze07-ship-it.github.io/blog/trefoil/</link>
+    <guid>https://luyuze07-ship-it.github.io/blog/trefoil/</guid>
+    <pubDate>Fri, 11 Dec 2026 16:00:00 GMT</pubDate>
+    <category>数学可视化</category><category>Canvas</category><category>JavaScript</category>
+  </item>
+  <item>
+    <title>Java 扫雷如何递归翻开一片？</title>
+    <description>拿一张九宫格追踪递归调用，找出空白格的展开边界，顺便看看标记已访问的时机为什么重要。</description>
+    <link>https://luyuze07-ship-it.github.io/blog/flood-fill/</link>
+    <guid>https://luyuze07-ship-it.github.io/blog/flood-fill/</guid>
+    <pubDate>Fri, 11 Dec 2026 16:00:00 GMT</pubDate>
+    <category>Java</category><category>递归</category><category>算法</category>
+  </item>
+  <item>
+    <title>AI 说这一步错了，先核对什么？</title>
+    <description>一道含括号的一元一次方程，能帮我们分清手写识别出错、推理出错和反馈不够具体这三种情况。</description>
+    <link>https://luyuze07-ship-it.github.io/blog/ai-feedback/</link>
+    <guid>https://luyuze07-ship-it.github.io/blog/ai-feedback/</guid>
+    <pubDate>Fri, 11 Dec 2026 16:00:00 GMT</pubDate>
+    <category>人工智能</category><category>教育</category><category>OCR</category>
+  </item>
+</channel>
+</rss>

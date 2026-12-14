@@ -1,6 +1,9 @@
 ---
 cover: flood-fill.webp
 title: "Java 扫雷如何递归翻开一片？"
+titleEn: How recursion opens a patch of cells in Java
+summaryEn: Trace a nine-cell grid to see where expansion stops and why each cell must be marked first.
+experiment: recursion
 date: 2026-12-12
 summary: "拿一张九宫格追踪递归调用，找出空白格的展开边界，顺便看看标记已访问的时机为什么重要。"
 tags: ["Java", "递归", "算法"]
@@ -60,3 +63,59 @@ void reveal(int row, int col) {
 | 给中间的 1 插旗，再点左下角 | 7 |
 
 每个空白格最多向外扩展一次，每次只检查八个邻居。如果棋盘大到能形成一条很长的空白通道，即使没有重复访问，递归也可能太深。这时可以用 Java 的 ArrayDeque 保存待处理的格子，在入队时就做好标记。
+
+<!-- en -->
+
+One click in Minesweeper may reveal a single number or open half the board. The same function can handle both cases if we distinguish two actions. First, reveal the current cell. Then decide whether to visit its neighbors.
+
+## Trace a small board on paper
+
+Try a board with just one mine, shown as an asterisk. Each number counts the mines in the eight adjacent positions. A zero is a cell that would look blank in the game.
+
+~~~text
+       col 0   col 1   col 2
+row 0    0       1       *
+row 1    0       1       1
+row 2    0       0       0
+~~~
+
+Start at the bottom left, at (2, 0). It has no adjacent mines, so we can reveal the neighbors. Cell (1, 0) is also a zero and the search continues from there. At (1, 1) we reveal a one and stop that branch. Continuing past the one could take us to the mine in the top right.
+
+The result is a connected region of blank cells with a border of numbers. Clicking a number on its own reveals just that cell.
+
+## Mark a cell before recursing
+
+The method below opens a safe region. The rectangular integer array `count` uses −1 for a mine. The boolean arrays `opened` and `flagged` have the same dimensions. The mouse event handler deals with a direct click on a mine.
+
+~~~java
+void reveal(int row, int col) {
+    if (row < 0 || row >= count.length ||
+        col < 0 || col >= count[row].length) return;
+    if (opened[row][col] || flagged[row][col]) return;
+    if (count[row][col] == -1) return;
+
+    opened[row][col] = true;
+    if (count[row][col] > 0) return;
+
+    for (int dr = -1; dr <= 1; dr++) {
+        for (int dc = -1; dc <= 1; dc++) {
+            if (dr == 0 && dc == 0) continue;
+            reveal(row + dr, col + dc);
+        }
+    }
+}
+~~~
+
+Move the line that marks a cell as open below the two loops and two adjacent zeros can call each other forever. The first cell is still waiting for the second to return. Meanwhile, the second treats the first as a new cell. Even a tiny board can exhaust the call stack.
+
+## Check the boundaries with three clicks
+
+Reset the board before each test and compare the number of revealed cells with the table.
+
+| Action | Cells revealed |
+| --- | ---: |
+| Click the one in the center | 1 |
+| Click the zero at the bottom left | 8 |
+| Flag the center, then click the bottom left | 7 |
+
+Each blank cell expands at most once and checks just eight neighbors. A long corridor of empty cells can still lead to very deep recursion. On a large board, I would store pending cells in a Java `ArrayDeque` and mark each cell as soon as it enters the queue.

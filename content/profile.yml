@@ -1,17 +1,24 @@
 name: 卢禹泽
 nameEn: Lu Yuze
 github: https://github.com/luyuze07-ship-it
+email: 13901147263@163.com
+website: https://luyuze07-ship-it.github.io
+feedback: https://github.com/luyuze07-ship-it/luyuze07-ship-it.github.io/issues
 school: 对外经济贸易大学
 schoolEn: UIBE
 major: 数据科学与大数据技术
 majorEn: Data Science and Big Data Technology
-intro: 我喜欢用代码画几何图形，也在探索 AI 如何帮助学习。这里记录我的技术笔记和项目实践。
-introEn: I use code to explore geometry and study how AI can help people learn. This is where I share my notes and projects.
+intro: 我是 2026 级本科生。高中时研究几何体的构型空间，现在学习编程，也独立开发了一个 AI 作业批改器。
+introEn: I studied geometry in high school and built an AI homework grader. I like turning math problems into tools people can try.
+cvIntro: 关注数学可视化与 AI 辅助学习。从几何构型研究出发，尝试用交互图形解释抽象问题，也在探索如何让作业反馈帮助学生自己找到错因。
+cvIntroEn: I explore mathematical visualization and AI in education. I build interactive diagrams to explain geometric ideas and study how feedback can help students identify their own mistakes.
 about:
-  - 我是对外经济贸易大学 2026 级本科生。在北京市汇文中学读书时，我做过一项几何研究。当时我最感兴趣的问题是，如果把题目里的条件都保留下来，图形还能变成什么样？
+  - 我是对外经济贸易大学 2026 级本科生。在北京汇文中学读书时，我做过一项几何研究。当时我最感兴趣的问题是，如果把题目里的条件都保留下来，图形还能变成什么样？
+  - 2024 年，我在首都师范大学参加中学生英才计划，学习高等数学和拓扑学基础，完成了一篇论文。2025 年 3 月，我的项目《一些简单几何体的构型空间》获得第44届北京青少年科技创新大赛一等奖。
   - 进入大学后，我开始学 C++ 和 Java，也对人们怎么使用 AI 产生了兴趣。读到一段看起来很有道理的回答时，我们会在什么情况下点开原文，核对它引用的资料？
 aboutEn:
   - I started my undergraduate studies at the University of International Business and Economics in Beijing in 2026. In high school at Beijing Huiwen Middle School, I studied how many different shapes can satisfy the same geometric conditions.
+  - In 2024 I studied calculus and introductory topology and wrote a paper through the Science Talent Program at Capital Normal University. In March 2025 my geometry project won first prize at the 44th Beijing Youth Science Creation Competition.
   - Now I’m learning C++ and Java. I’m curious about how people judge an AI answer and when they check its sources.
 interests: [几何, C++, Java, AI 教育应用]
 interestsEn: [Geometry, C++, Java, AI in education]

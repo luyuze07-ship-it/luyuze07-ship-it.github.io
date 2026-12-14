@@ -4,19 +4,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>我的像素书桌 · 卢禹泽 · Lu Yuze</title>
-  <meta name="description" content="用 Markdown 写笔记，用 Canvas 画三叶结">
+  <title data-en="My pixel desk · Lu Yuze">我的像素书桌 · 卢禹泽 · Lu Yuze</title>
+  <meta name="description" content="用 Markdown 写双语笔记，把几何、递归和批改反馈做成可以动手验证的实验。">
+  <meta name="author" content="卢禹泽">
+  <link rel="canonical" href="https://luyuze07-ship-it.github.io/projects/homepage/">
+  <meta property="og:title" content="我的像素书桌 · 卢禹泽 · Lu Yuze">
+  <meta property="og:description" content="用 Markdown 写双语笔记，把几何、递归和批改反馈做成可以动手验证的实验。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luyuze07-ship-it.github.io/projects/homepage/">
+  <meta property="og:image" content="https://luyuze07-ship-it.github.io/assets/img/home.webp">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="卢禹泽的博客">
   <link rel="icon" href="/assets/cat.svg">
   <script>try{document.documentElement.classList.toggle("dark",localStorage.getItem("yuze-theme")==="dark")}catch{}</script>
 
-  <link rel="stylesheet" href="/assets/site.css">
-  <script defer src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=511433d75485">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=27a1a11e3179">
+
+  <script defer src="/assets/site.js?v=1096e18ab374"></script>
 </head>
 <body id="top">
+<a class="skip" href="#main"><span data-en="Skip to content">跳到正文</span></a>
 <header class="header">
   <div class="wrap bar">
     <a href="/" class="logo"><img src="/assets/cat.svg" width="38" height="35" alt="">Lu Yuze</a>
-    <nav id="nav" aria-label="主导航"><a href="/" ><span data-en="Home">首页</span></a><a href="/blog/" ><span data-en="Blog">博客</span></a><a href="/projects/" aria-current="page"><span data-en="Projects">项目</span></a><a href="/about/" ><span data-en="About">关于我</span></a></nav>
+    <nav id="nav" aria-label="主导航"><a href="/" ><span data-en="Home">首页</span></a><a href="/experience/" ><span data-en="Journey">经历</span></a><a href="/honors/" ><span data-en="Honors">荣誉</span></a><a href="/projects/" aria-current="page"><span data-en="Projects">项目</span></a><a href="/lab/" ><span data-en="Lab">实验室</span></a><a href="/blog/" ><span data-en="Blog">博客</span></a><a href="/about/" ><span data-en="About">关于我</span></a><a class="mobile-cv" href="/resume/" ><span data-en="Résumé">简历</span></a></nav>
     <div class="tools">
       <button class="find" id="find" aria-label="搜索" title="搜索"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><kbd>⌘ K</kbd></button>
       <button class="plain" id="language" aria-label="Switch to English">EN</button>
@@ -25,43 +36,81 @@
     </div>
   </div>
 </header>
-<main><div class="wrap page reader">
+<main id="main"><div class="wrap page reader">
+
     <article>
-      <a class="more back" href="/projects/"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg> <span data-en="All projects">全部项目</span></a>
+      <div class="reader-tools"><a class="more back" href="/projects/"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg> <span data-en="All projects">全部项目</span></a>
+        <button class="more share" hidden><svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg> <span data-en="Copy link">分享链接</span></button>
+      </div>
       <h1><span data-en="My pixel desk">我的像素书桌</span></h1>
       <div class="actions">
+        <span class="role"><span data-en="Personal website">个人网站</span></span>
+
+        <a href="/lab/?demo=knot" class="btn primary"><span data-en="Try it">动手试试</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
         <a href="https://github.com/luyuze07-ship-it/luyuze07-ship-it.github.io" class="btn primary" target="_blank" rel="noopener noreferrer"><svg class="icon github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.57.11.78-.25.78-.55v-2.23c-3.2.69-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.71.08-.71 1.15.08 1.76 1.19 1.76 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.05.75.81 1.2 1.84 1.2 3.09 0 4.42-2.69 5.4-5.26 5.68.42.36.78 1.06.78 2.14v3.26c0 .3.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg><span data-en="Repository">项目仓库</span> <svg class="icon external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a>
         <a href="https://luyuze07-ship-it.github.io/" class="btn" target="_blank" rel="noopener noreferrer"><span data-en="Live demo">在线体验</span> <svg class="icon external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a>
         <a class="more" href="/blog/trefoil/"><span data-en="Read post">阅读笔记</span><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
       </div>
 
-      <div class="prose" lang="zh-CN"><p>这是我整理技术笔记和项目的地方。首页插画里的书桌上有一本本书，网站里也有可以随手翻看的数学和编程笔记。</p>
+      <div class="prose" lang="zh-CN"><p>读到三叶结的参数方程时，我想把图转到侧面看看。读到递归代码时，我又想知道下一步会访问哪个格子。我把这些可以动手试的问题和学习笔记放在了同一个网站里。</p>
 <h2 id="part-1">从 Markdown 到网页</h2>
-<p>文章、项目和个人介绍都保存在本地。保存后可以预览排版，发布时生成静态 HTML 和搜索索引，再将更新推送到 GitHub Pages。</p>
+<p>我用 Markdown 写文章和项目介绍，在本地保存就能看到排版。发布时，脚本检查链接，生成静态页面、搜索索引和 RSS 订阅源，再把更新推送到 GitHub Pages。</p>
+<p>同一段经历也可以出现在不同位置。比如青创项目在<a href="/experience/#configurations">时间线</a>里讲研究缘起，在<a href="/resume/">简历</a>里浓缩成一行，点开还能查看<a href="/honors/#beijing">获奖证书</a>。</p>
 <h2 id="part-2">把图形放进笔记里</h2>
 <p><a href="/about/">关于我</a> 里的三叶结可以拖动旋转。按左右按钮，还可以切换到环面和八字结。图形由浏览器直接绘制，旋转后会按新的深度排列各个面片。</p>
+<p><a href="/lab/">互动实验室</a>里的每个实验都有独立链接。比如打开<a href="/lab/?demo=recursion">递归展开</a>，可以对照 Java 代码逐格播放，也可以先标记中心格再看结果。</p>
+</div>
+      <div class="prose" lang="en" hidden><p>When I read the equations for a trefoil knot, I want to turn it sideways. When I read a recursive function, I want to know which cell it visits next. This site puts those questions and their interactive examples next to my notes.</p>
+<h2 data-part="part-1">From Markdown to a website</h2>
+<p>I write posts and project descriptions in Markdown and preview the layout as soon as I save. The publishing script checks links, builds static pages, a search index and an RSS feed, then pushes the update to GitHub Pages.</p>
+<p>An experience can appear in several places. The <a href="/experience/#configurations">timeline</a> explains my geometry project, the <a href="/resume/">résumé</a> condenses it into a short entry, and a link opens the <a href="/honors/#beijing">award certificate</a>.</p>
+<h2 data-part="part-2">Putting a diagram inside a note</h2>
+<p>Drag the trefoil on the <a href="/about/">About page</a> to rotate it. Use the arrows to switch to a torus or a figure-eight knot. The browser draws the shapes directly and sorts their faces by depth after each rotation.</p>
+<p>Each example in the <a href="/lab/">lab</a> has its own link. In the <a href="/lab/?demo=recursion">recursion demo</a>, you can step through the grid alongside the Java code, flag the center cell and see how the result changes.</p>
 </div>
 
-      <figure><a class="zoom" href="/assets/img/home.webp"><img loading="lazy" src="/assets/img/home.webp" alt="首页的像素书桌和最新学习笔记"></a>
-    <figcaption>首页的像素书桌和最新学习笔记</figcaption></figure><figure><a class="zoom" href="/assets/img/notes.webp"><img loading="lazy" src="/assets/img/notes.webp" alt="三叶结笔记中的公式和文章目录"></a>
-    <figcaption>三叶结笔记中的公式和文章目录</figcaption></figure><figure><a class="zoom" href="/assets/img/dark.webp"><img loading="lazy" src="/assets/img/dark.webp" alt="深色模式下的交互式三叶结"></a>
-    <figcaption>深色模式下的交互式三叶结</figcaption></figure>
+      <figure><a class="zoom" href="/assets/img/home.webp"><img loading="lazy" src="/assets/img/home.webp" alt="首页的像素书桌和经历时间线" data-alt-en="The pixel desk and highlights from my timeline"></a>
+    <figcaption><span data-en="The pixel desk and highlights from my timeline">首页的像素书桌和经历时间线</span></figcaption></figure><figure><a class="zoom" href="/assets/img/notes.webp"><img loading="lazy" src="/assets/img/notes.webp" alt="三叶结笔记中的公式和文章目录" data-alt-en="Equations and navigation in the trefoil article"></a>
+    <figcaption><span data-en="Equations and navigation in the trefoil article">三叶结笔记中的公式和文章目录</span></figcaption></figure><figure><a class="zoom" href="/assets/img/dark.webp"><img loading="lazy" src="/assets/img/dark.webp" alt="深色模式下的交互式三叶结" data-alt-en="The interactive trefoil in dark mode"></a>
+    <figcaption><span data-en="The interactive trefoil in dark mode">深色模式下的交互式三叶结</span></figcaption></figure>
+      <div class="related">
+        <a href="/lab/?demo=knot"><svg class="pixel pixel-lab" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1c1d2b" d="M7 1h10v2h-1v7h2v2h2v3h2v6h-2v2H4v-2H2v-6h2v-3h2v-2h2V3H7z"/><path fill="#fff" d="M10 3h4v8h2v3H8v-3h2z"/><path fill="#5ddbbe" d="M6 14h12v2h2v5H4v-5h2z"/><path fill="#fff" d="M7 16h2v2H7zm6 2h2v2h-2z"/><path fill="#208f87" d="M10 10h2v2h-2z"/></svg><span><span data-en="Experiment">互动实验</span> · <span data-en="3D curves">空间曲线</span></span><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+
+      </div>
       <a class="next-item" href="/projects/grader/"><small><span data-en="Next project">下一个项目</span></small>
         <strong><span data-en="AI homework grader">AI 智能作业批改器</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></strong></a>
     </article>
     <aside><div class="index">
-      <h2><span data-en="On this page">本页目录</span></h2><a href="#part-1">从 Markdown 到网页</a><a href="#part-2">把图形放进笔记里</a>
+      <h2><span data-en="On this page">本页目录</span></h2><a href="#part-1"><span data-en="From Markdown to a website">从 Markdown 到网页</span></a><a href="#part-2"><span data-en="Putting a diagram inside a note">把图形放进笔记里</span></a>
 
       <div class="tags"><a href="/projects/?tag=JavaScript">JavaScript</a><a href="/projects/?tag=Canvas">Canvas</a></div>
     </div></aside>
   </div></main>
-<footer class="wrap"><small>© 2026 Lu Yuze</small><a class="more" href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></footer>
-<dialog id="search" aria-label="站内搜索">
+<footer class="wrap">
+  <small>© 2026 Lu Yuze</small>
+  <div class="foot-links">
+    <a href="/resume/"><span data-en="Résumé">简历</span></a>
+    <a href="/about/#contact"><span data-en="Contact">联系我</span></a>
+    <a href="https://github.com/luyuze07-ship-it" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="/feed.xml"><svg class="icon rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS</a>
+  </div>
+  <a class="more" href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</footer>
+<dialog id="search" data-index="/assets/search.json?v=add24336c5e7" aria-label="站内搜索">
   <div class="query"><svg class="icon search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><input id="query" type="search" placeholder="搜索文章、项目和标签…" aria-label="搜索内容" autocomplete="off" autofocus>
     <button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
   </div>
   <div id="results" aria-live="polite"></div>
 </dialog>
-<dialog id="photo" aria-label="查看大图"><button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></dialog>
+<dialog id="photo" aria-label="查看大图">
+  <div class="photo-bar">
+    <button class="plain back" data-photo-step="-1" aria-label="上一张"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <span id="photo-counter"></span>
+    <button class="plain" data-photo-step="1" aria-label="下一张"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <button class="plain" data-close aria-label="关闭"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="photo-frame"></div><p id="photo-caption" aria-live="polite"></p>
+</dialog>
+<span id="notice" role="status"></span>
 </body>
 </html>

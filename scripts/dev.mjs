@@ -9,7 +9,7 @@ const clients = new Set();
 let failed, revision, timer;
 
 function build() {
-  const result = spawnSync(process.execPath, ['scripts/build.mjs'], { stdio: 'inherit' });
+  const result = spawnSync(process.execPath, ['scripts/build.mjs','--preview'], { stdio: 'inherit' });
   failed = result.status !== 0;
   if (failed) console.error('构建失败。修正上面的错误并保存文件后将自动重试。');
   revision = Date.now();
@@ -29,6 +29,7 @@ build();
 
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
+  '.xml': 'application/xml; charset=utf-8',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif',
   '.avif': 'image/avif', '.ico': 'image/x-icon', '.woff2': 'font/woff2',
@@ -37,7 +38,7 @@ const types = {
 
 function readPublicFile(path) {
   if (path.endsWith('/')) path += 'index.html';
-  if (!/^\/(index\.html$|404\.html$|(blog|projects|about)\/.*\.html$|assets\/)/.test(path)) return;
+  if (!/^\/(index\.html$|404\.html$|(feed|sitemap)\.xml$|(blog|projects|about|experience|honors|resume|lab)\/.*\.html$|assets\/)/.test(path)) return;
   if (path.includes('\\') || path.split('/').some(part => part.startsWith('.'))) return;
   const file = resolve('.' + path);
   const type = types[extname(path).toLowerCase()];
@@ -84,8 +85,8 @@ const server = createServer((req, res) => {
     res.on('close', () => clients.delete(res));
     return;
   }
-  if (/^\/(blog|projects|about)(\/[^/.]+)?$/.test(path)) {
-    return res.writeHead(302, { Location: encodeURI(path + '/') }).end();
+  if (/^\/(blog|projects|about|experience|honors|resume|lab)(\/[^/.]+)?$/.test(path)) {
+    return res.writeHead(302, { Location: encodeURI(path + '/') + new URL(req.url,'http://127.0.0.1').search }).end();
   }
   let file = readPublicFile(path);
   if (failed) {

@@ -67,7 +67,7 @@ export function article(raw, file, section) {
   const data = front ? parse(front[1]) : {};
   const body = source.slice(front?.[0].length || 0).trim();
   const h1 = body.match(/^#\s+(.+)(?:\n|$)/);
-  const markdown = body.slice(h1?.[0].length || 0).trim();
+  const [markdown, translation] = body.slice(h1?.[0].length || 0).trim().split(/\n<!-- en -->\n/);
   const title = data.title || h1?.[1] || slug;
   const date = String(data.date || slug.match(/^\d{4}-\d{2}-\d{2}/)?.[0] || '');
   if (date && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) ||
@@ -76,18 +76,23 @@ export function article(raw, file, section) {
   if (!Array.isArray(tags) || tags.some(t => typeof t !== 'string')) throw new Error('tags 需要用数组，例如 [Java, 算法]');
   const env = {toc: []};
   const html = md.render(markdown, env);
+  const english = {toc: []};
+  const htmlEn = translation ? md.render(translation,english) : '';
+  if (translation && env.toc.length!==english.toc.length)
+    throw new Error('中英文正文的二级标题应一一对应，请核对 <!-- en --> 两边的标题。');
+  env.toc.forEach((item,i)=>item.titleEn=english.toc[i]?.title);
   const summary = data.summary || markdown.split('\n')[0].replace(/[*_#`]/g, '').slice(0, 80);
   const shots = (data.screenshots || []).map(shot => typeof shot === 'string'
-    ? {src: img(shot), alt: title} : {src: img(shot.src), alt: shot.alt || title});
+    ? {src: img(shot), alt: title} : {src: img(shot.src), alt: shot.alt || title, ...(shot.altEn && {altEn:shot.altEn})});
   const cover = data.cover ? img(data.cover) : shots[0]?.src;
   return {
-    ...data, title, summary, cover, shots, date, tags, html, toc: env.toc, slug, section,
+    ...data, title, summary, cover, shots, date, tags, html, htmlEn, toc: env.toc, slug, section,
     video: section === 'projects' ? projectVideo(data) : null,
     repo: data.repo ? url(data.repo) : null,
     demo: data.demo ? url(data.demo) : null,
     path: `/${section}/${encodeURIComponent(slug)}/`,
     words: markdown.replace(/\s/g, '').length,
-    search: markdown.replace(/\s+/g, ' ').slice(0, 15000)
+    search: [markdown,translation].filter(Boolean).map(s=>s.replace(/\s+/g,' ').slice(0,15000)).join(' ')
   };
 }
 

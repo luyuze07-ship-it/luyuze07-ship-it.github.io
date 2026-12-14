@@ -5,3 +5,10 @@ node_modules/
 .idea/
 .vscode/
 drafts/
+private/
+*.doc
+*.docx
+*.pages
+# 证书原图留在仓库外。这个目录只放处理过的网页副本。
+/assets/img/awards/*
+!/assets/img/awards/*.webp

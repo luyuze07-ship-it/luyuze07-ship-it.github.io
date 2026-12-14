@@ -1,0 +1,86 @@
+# 展示日期采用证书落款年月。图片目录中仅放可公开的副本。
+- id: beijing
+  period: "2025.03"
+  type: 科技创新
+  typeEn: Science
+  title: 第44届北京青少年科技创新大赛
+  titleEn: 44th Beijing Youth Science Creation Competition
+  distinction: 青少年科技创新成果竞赛一等奖
+  distinctionEn: First prize for a student research project
+  description: 《一些简单几何体的构型空间》
+  descriptionEn: Configuration spaces of simple solids
+  photo: awards/beijing.webp
+  event: configurations
+  project: geometry
+- id: yingcai
+  period: "2024.12"
+  type: 培养经历
+  typeEn: Training
+  title: 中学生英才计划
+  titleEn: Science Talent Program
+  distinction: 数学学科一年期培养证书
+  distinctionEn: One-year mathematics training certificate
+  description: 首都师范大学 · 2024 年度
+  descriptionEn: Capital Normal University · 2024
+  photo: awards/yingcai.webp
+  event: yingcai
+- id: math-2025
+  period: "2025.10"
+  type: 数学
+  typeEn: Mathematics
+  title: 2025 年全国中学生数学奥林匹克竞赛（预赛）
+  titleEn: 2025 National High School Mathematics Olympiad · Preliminary round
+  distinction: 北京赛区三等奖
+  distinctionEn: Third prize · Beijing division
+  description: 中国数学会
+  descriptionEn: Chinese Mathematical Society
+  photo: awards/math-2025.webp
+  event: math-league
+- id: math-2024
+  period: "2024.10"
+  type: 数学
+  typeEn: Mathematics
+  title: 2024 年全国中学生数学奥林匹克竞赛（预赛）
+  titleEn: 2024 National High School Mathematics Olympiad · Preliminary round
+  distinction: 北京赛区三等奖
+  distinctionEn: Third prize · Beijing division
+  description: 中国数学会
+  descriptionEn: Chinese Mathematical Society
+  photo: awards/math-2024.webp
+  event: math-2024
+- id: dongcheng
+  period: "2025.02"
+  type: 科技创新
+  typeEn: Science
+  title: 2024 年东城区青少年科技创新大赛
+  titleEn: 2024 Dongcheng District Youth Science and Technology Competition
+  distinction: 论文类一等奖
+  distinctionEn: First prize · Research paper
+  description: 东城区学生科技节，2025 年 2 月颁证
+  descriptionEn: Dongcheng Student Science Festival · Issued February 2025
+  photo: awards/dongcheng.webp
+  event: dongcheng
+- id: writing
+  period: "2024.01"
+  type: 写作
+  typeEn: Writing
+  title: 第十七届全国中学生创新作文大赛
+  titleEn: 17th National Creative Writing Competition for Secondary Students
+  distinction: 优胜奖
+  distinctionEn: Merit award
+  description: 北京汇文中学颁发
+  descriptionEn: Issued by Beijing Huiwen Middle School
+  photo: awards/writing.webp
+  event: writing
+- id: assessment
+  period: "2024.12"
+  type: 数学
+  typeEn: Mathematics
+  title: 第十五届高中数学创新学习能力水平检测活动
+  titleEn: 15th High School Mathematics Innovative Learning Assessment
+  distinction: 成绩证书 · M-A（A）
+  distinctionEn: Certificate of achievement · M-A (A)
+  description: 高三年级组 · 初检（一试）
+  descriptionEn: Grade 12 group · First round
+  photo: awards/assessment.webp
+  event: assessment

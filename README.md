@@ -1,6 +1,6 @@
 # 卢禹泽的个人主页
 
-[主页](https://luyuze07-ship-it.github.io/) · [博客](https://luyuze07-ship-it.github.io/blog/) · [项目](https://luyuze07-ship-it.github.io/projects/)
+[主页](https://luyuze07-ship-it.github.io/) · [经历](https://luyuze07-ship-it.github.io/experience/) · [荣誉](https://luyuze07-ship-it.github.io/honors/) · [项目](https://luyuze07-ship-it.github.io/projects/) · [实验室](https://luyuze07-ship-it.github.io/lab/) · [博客](https://luyuze07-ship-it.github.io/blog/) · [中文简历](https://luyuze07-ship-it.github.io/resume/?lang=zh) · [English CV](https://luyuze07-ship-it.github.io/resume/?lang=en)
 
 ## 平时怎么用
 
@@ -11,13 +11,56 @@
 
 | 想改的内容 | 打开这里 |
 | --- | --- |
-| 姓名、学校、简介、研究方向、GitHub 主页 | [content/profile.yml](content/profile.yml) |
+| 姓名、学校、专业、简介、公开邮箱、GitHub、简历开头 | [content/profile.yml](content/profile.yml) |
+| 时间线、首页的几段代表经历、简历中的教育和获奖信息 | [content/experience.yml](content/experience.yml) |
+| 荣誉和证书的文字、照片及其关联经历 | [content/honors.yml](content/honors.yml) |
+| 关于我页面的问题与学习方向 | [content/interests.yml](content/interests.yml) |
 | 写文章 | [content/posts/](content/posts/) |
-| 添加项目、截图和仓库按钮 | [content/projects/](content/projects/) |
+| 项目、截图、视频、仓库按钮和简历中的项目介绍 | [content/projects/](content/projects/) |
+| 互动实验的说明、原理和延伸链接 | [content/lab.yml](content/lab.yml) |
 | 封面和正文图片 | [assets/img/](assets/img/) |
-| 颜色与布局 | [assets/site.css](assets/site.css) |
+| 配色和布局 | [全站](assets/site.css) · [经历、荣誉与简历](assets/portfolio.css) · [实验室](assets/lab.css) |
 
-**仓库和网页都是公开的。** 私人草稿放在根目录 `drafts/`，该目录已加入 Git 忽略清单。`content/` 下的源文件和 `assets/` 下的图片随更新一起发布。提交前请检查截图中的账号、密钥等信息。
+**仓库和网页都是公开的。** 源文件、未在页面引用的媒体和提交历史都可能被人看到。请将私人文件和证书原件保存在仓库外，未发布的草稿可放在已忽略的 `drafts/`。发布前检查文字、图片和视频中的个人信息。页面上隐藏的内容仍可能出现在源文件中。
+
+## 新增一段经历
+
+按发生顺序在 `content/experience.yml` 增加一项。复制相似的已有条目最方便。下面是一个演示格式的例子。
+
+~~~yaml
+- id: new-notes
+  period: "2026.12"
+  type: 项目
+  typeEn: Project
+  title: 整理学习笔记
+  titleEn: Organizing my notes
+  text: 用一张九宫格演示递归展开的顺序。
+  textEn: I used a small grid to illustrate the order of recursive calls.
+  links:
+    - { href: '/lab/?demo=recursion', title: 打开实验, titleEn: Try it }
+~~~
+
+每个 `id` 需要唯一，使用小写英文字母、连字符或数字。可以用 `/experience/#new-notes` 直接分享这段经历。给代表经历添加 `highlight` 和 `caption` 后，首页会显示短标题和一句话介绍。按页面需要选填以下字段。
+
+| 操作 | 填写内容 |
+| --- | --- |
+| 标明获奖结果 | 在经历里填写 `distinction` |
+| 收录到简历 | `resume` 填 `教育经历`、`研学` 或 `实践经历`。`note` 填简历专用的简短说明，`cvTitle` 可缩短获奖名称 |
+| 同一奖项有多张证书 | 用 `cvCertificates: [math-2024, math-2025]` 将简历中的年份分别链接到证书 |
+| 显示在首页 | 给 `highlight`、`caption` 也配上 `highlightEn`、`captionEn` |
+
+### 证书照片
+
+1. 先在仓库外复制原图，用不透明色块遮住编号、印章编号、二维码、签名等敏感部分。合并图层、清除拍摄信息后另存为静态 WebP，放大检查导出的副本。
+2. 将确认可公开的副本放入 `assets/img/awards/`。在 `content/honors.yml` 复制一项，换成新 `id`，填写 `title`、`period`、`type`、`distinction` 和 `description`。日期用引号，按证书落款填写。
+3. `photo` 写 `awards/文件名.webp`，`event` 填时间线中对应的 `id`，`project` 可选填关联项目的文件名（去掉 `.md`）。证书会出现在相应的经历和项目中。
+4. 一键更新会检查该目录的新图片是否已登记，构建会检查证书格式和嵌入信息。程序无法判断照片上的字是否遮好，仍需逐张检查。删除证书时也要移走图片并检查关联链接。
+
+### 简历、英文版和联系方式
+
+简历从个人资料、经历和项目自动生成。在 `/resume/` 切换语言即可下载对应的 PDF，也可以直接打印。简历改动后，预览中会暂时隐藏过期的 PDF 下载按钮。运行 `npm run build` 或双击一键更新时，会用本机 Google Chrome 离线重新导出两种语言的简历，完成后刷新预览即可。
+
+公开邮箱统一在 `content/profile.yml` 的 `email` 中修改。`feedback` 指向公开留言的 GitHub Issues，删除对应字段可关闭入口。需要分享英文页面时，可在网址后加 `?lang=en`，已有查询参数时加 `&lang=en`。
 
 ## 新增一篇博客
 
@@ -74,7 +117,9 @@ post: trefoil
 
 - `repo`、`demo`、`screenshots`、`post` 均可省略。仓库和演示使用完整的 HTTP 或 HTTPS 链接，`post` 填关联笔记的文件名，去掉 `.md`。
 - 有 `cover` 时沿用封面图，删掉该行就会自动使用第一张截图。点击截图可查看大图。没有公开仓库时，页面自动隐藏仓库按钮。
-- 界面和个人简介可切换中英文，项目和笔记可用 `titleEn`、`summaryEn` 补充英文标题和摘要。正文保留原文。
+- `role` 记录个人分工。`cv` 是简历中的项目介绍，`cvExtra` 可以补充一段结果。若只在项目页展示，可写 `cv: false`。
+- `experiment` 可以填 `triangle`、`recursion`、`feedback` 或 `knot`，把项目、文章和互动实验连起来。
+- 中英文项目和笔记共用一个 Markdown 文件。`titleEn`、`summaryEn`、`roleEn`、`cvEn` 和截图的 `altEn` 分别提供译文。中文正文后单独写一行 `<!-- en -->`，然后写英文正文。两边的 `##` 二级标题需要一一对应，以便切换语言时保留目录定位。只写中文也能照常发布。
 
 ### 添加演示视频
 
@@ -92,7 +137,7 @@ chapters:
 
 ## 命令行和部署
 
-需要 Node.js 20 或更高版本、npm 和 Git。新设备首次使用时，先克隆仓库并登录有写入权限的 GitHub 账号。
+需要 Node.js 22.12 或更高版本、npm 和 Git。导出简历与浏览器测试还会使用本机安装的 Google Chrome。新设备首次使用时，先克隆仓库并登录有写入权限的 GitHub 账号。
 
 ~~~sh
 npm ci
@@ -101,10 +146,12 @@ npm run dev
 
 | 命令 | 用途 |
 | --- | --- |
-| `npm test` | 运行内容解析测试 |
-| `npm run build` | 只在本地检查链接并生成静态页面 |
+| `npm test` | 检查 Markdown、双语目录、证书、简历、搜索和订阅 |
+| `npm run build` | 只在本地检查资源和链接、生成静态页面、更新 PDF |
+| `npm run test:ui` | 先打开本地预览，再测试不同屏幕、语言和交互。默认地址为 `http://127.0.0.1:4173/` |
+| `npm run test:ui -- https://luyuze07-ship-it.github.io` | 发布后只读检查线上网站 |
 | `npm run publish:site` | 构建、提交并推送 main |
 
-GitHub Pages 使用 `main` 分支根目录 `/`，`.nojekyll` 保证预生成文件直接提供服务。`index.html`、`404.html`、`blog/`、`projects/`、`about/`、`assets/search.json` 和 `assets/katex/` 由构建生成，请在源文件中修改内容。预览时使用终端显示的 HTTP 地址，直接双击 HTML 无法解析站点根路径。
+GitHub Pages 使用 `main` 分支根目录 `/`，`.nojekyll` 保证预生成文件直接提供服务。所有页面的 HTML、`feed.xml`、`sitemap.xml`、`assets/search.json`、`assets/cv/` 和 `assets/katex/` 均由构建生成，请在源文件中修改内容。预览时使用终端显示的 HTTP 地址，直接双击 HTML 无法解析站点根路径。
 
-推送失败时本地提交会保留。网络恢复后可再次双击更新。若提示登录失败，可在终端运行 `gh auth login` 并按提示授权 Git；若远程分支有新提交，先同步并解决冲突，再重新构建发布。脚本不会强制推送。
+推送失败时本地提交会保留。网络恢复后可再次双击更新。若提示登录失败，可在终端运行 `gh auth login` 并按提示授权 Git。若远程分支有新提交，先同步并解决冲突，再重新构建发布。脚本不会强制推送。
